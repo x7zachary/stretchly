@@ -640,7 +640,8 @@ body[dir=rtl] .navigation a.active::before {
   font-size: 14px;
 }
 
-.about-credit-primary strong {
+.about-credit-primary strong,
+.about-credit-primary .about-developer-link {
   color: var(--accent);
   font-weight: 600;
 }
