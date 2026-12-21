@@ -12,32 +12,31 @@
   </head>
   <body>
     <div class="breaks">
-      <div>
+      <div class="break-stage">
         <div class="break-quote hidden" dir="auto"></div>
         <div class="long-break-idea" dir="auto"></div>
         <div class="long-break-text" dir="auto"></div>
-        <progress id='progress' max="10000" aria-hidden="true"></progress>
-        <span id='progress-time' aria-hidden="true"></span>
+        <progress id="progress" max="10000" aria-hidden="true"></progress>
+        <span id="progress-time" aria-hidden="true"></span>
       </div>
-      <div>
+      <div class="break-actions">
         <a id="postpone" class="tooltip top hidden">
+          <img src="images/breaks/break-postpone.svg" alt="" />
           <span data-i18next="break.postpone"></span>
-          <img src="images/breaks/break-postpone.svg" />
           <span class="tiptext"></span>
         </a>
         <a id="close" class="tooltip top hidden">
+          <img src="images/breaks/break-skip.svg" alt="" />
           <span data-i18next="break.skip"></span>
-          <img src="images/breaks/break-skip.svg" />
           <span class="tiptext"></span>
         </a>
         <a id="finish" class="tooltip top hidden">
+          <img src="images/breaks/break-finish.svg" alt="" />
           <span data-i18next="break.finish"></span>
-          <img src="images/breaks/break-finish.svg" />
           <span class="tiptext"></span>
         </a>
       </div>
-      <div>
-      </div>
+      <div class="break-clock"></div>
     </div>
   </body>
   <script type="module" src="./longBreak-renderer.js"></script>

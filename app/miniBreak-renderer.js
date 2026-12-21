@@ -73,6 +73,9 @@ window.onload = async (event) => {
   const manualFinishElement = document.querySelector('#finish')
   document.body.classList.add(miniBreakColor.substring(1).toLowerCase())
   document.body.style.backgroundColor = backgroundColor
+  if (typeof backgroundColor === 'string' && backgroundColor.length === 9) {
+    document.body.classList.add('is-transparent')
+  }
 
   document.querySelectorAll('.tiptext').forEach(async tt => {
     const keyboardShortcut = await window.settings.get('endBreakShortcut')

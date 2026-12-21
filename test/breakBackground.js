@@ -44,7 +44,7 @@ describe('break background', () => {
     expect(__electronLog.error).toHaveBeenCalledWith('Stretchly: could not load break background image', imageUrl)
     expect(document.body.style.backgroundImage).toBe('')
     expect(document.body.style.backgroundColor).toBe('rgb(255, 255, 255)')
-    expect(window.getComputedStyle(document.querySelector('.breaks')).color).toBe('rgb(0, 0, 0)')
+    expect(window.getComputedStyle(document.querySelector('.breaks')).color).toBe('rgb(23, 25, 28)')
   })
 })
 
@@ -84,13 +84,13 @@ for (const [type, loadRenderer] of [
         expect(document.body.style.backgroundImage).toBe('')
         expect(document.querySelector('.breaks').style.display).toBe(blank ? 'none' : '')
         if (!blank) {
-          expect(window.getComputedStyle(document.querySelector('.breaks')).color).toBe('rgb(0, 0, 0)')
+          expect(window.getComputedStyle(document.querySelector('.breaks')).color).toBe('rgb(23, 25, 28)')
         }
         pendingImage.dispatchEvent(new window.Event('load'))
         expect(document.body.style.backgroundImage).toContain(imageUrl)
         expect(document.querySelector('.breaks').style.display).toBe(blank ? 'none' : '')
         if (!blank) {
-          expect(window.getComputedStyle(document.querySelector('.breaks')).color).toBe('rgb(255, 255, 255)')
+          expect(window.getComputedStyle(document.querySelector('.breaks')).color).toBe('rgb(244, 242, 236)')
         }
       })
     }

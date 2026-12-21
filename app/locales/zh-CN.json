@@ -33,11 +33,11 @@
   "preferences": {
     "title": "Stretchly 偏好设置",
     "nav": {
-      "settings": "设置",
-      "schedule": "计划",
+      "settings": "常规",
+      "schedule": "节奏",
       "activeHours": "禁用时段",
       "quotes": "金句",
-      "theme": "主题",
+      "theme": "外观",
       "about": "关于",
       "heart": "喜欢 Stretchly"
     },
@@ -74,11 +74,11 @@
     },
     "theme": {
       "appearance": "外观：",
-      "greenClouds": "绿色云朵",
-      "autumnBeBlessed": "祝愿之秋",
-      "graphiteCrystal": "石墨水晶",
-      "coffeeKisses": "咖啡之吻",
-      "morningSwim": "晨泳",
+      "greenClouds": "青瓷幽涧",
+      "autumnBeBlessed": "绛木秋檀",
+      "graphiteCrystal": "曜石玄墨",
+      "coffeeKisses": "暖灰石纹",
+      "morningSwim": "暮蓝深海",
       "transparentMode": "启用透明效果",
       "sounds": "音效：",
       "enableSounds": "启用音效",
@@ -88,7 +88,7 @@
       "trayIcon": "菜单栏（托盘）图标：",
       "colour": "彩色",
       "monochrome": "单色",
-      "snowWhite": "纯白",
+      "snowWhite": "宣纸素白",
       "reverie": "遐想",
       "silence": "静音",
       "trayIconStyleLabel": "样式：",
@@ -97,7 +97,7 @@
       "trayIconStyleProgress": "距下次休息进度"
     },
     "about": {
-      "tagline": "休息提醒应用",
+      "tagline": "静心休息提醒 · 雅致定制版",
       "version": "版本 ",
       "latestVersion": "最新版本 ",
       "learnMore": "本定制版基于开源项目 Stretchly 二次开发，查看原项目仓库请 ",
@@ -106,7 +106,7 @@
       "developedBy": "开发者：",
       "developerName": "Zachary",
       "acknowledgement": "鸣谢开源仓库：",
-      "designedBy": "图标和用户界面由 Colin Shanley 设计",
+      "designedBy": "原版界面与图标鸣谢 Colin Shanley",
       "checkNewVersion": "自动检查更新"
     },
     "heart": {

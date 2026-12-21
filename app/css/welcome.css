@@ -1,80 +1,97 @@
-body > div > :last-child {
-  margin-bottom: 24px;
+html,
+body {
+  height: 100%;
+  overflow: hidden;
 }
 
 .welcome {
-  display: grid;
-  font-size: 13px;
-  grid-gap: 16px 0;
-  grid-template: auto auto/ 4% auto 4%;
-  letter-spacing: 0px;
-  padding-top: 30px;
-  text-align: center;
+  align-items: center;
+  background: var(--main-bg-color);
+  display: flex;
+  height: 100vh;
+  justify-content: center;
+  padding: 32px;
 }
 
-.welcome > div {
-  grid-column: 2/-2;
-}
-
-.welcome > :nth-child(1) {
+.welcome-card {
+  align-items: center;
+  background: var(--surface-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
-  margin-bottom: 60px;
+  gap: 32px;
+  max-width: 580px;
+  padding: 48px 44px 40px;
+  text-align: center;
+  width: 100%;
 }
 
-.welcome > :nth-child(1) > div {
+.welcome-brand {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.welcome-logo {
+  height: 72px;
+  margin-bottom: 6px;
+  width: 72px;
+}
+
+.welcome-title {
+  color: var(--main-color);
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.welcome-subtitle {
+  color: var(--text-secondary);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+.welcome-hairline {
+  background: var(--gold);
+  height: 1px;
+  margin-top: 8px;
+  opacity: 0.65;
+  width: 48px;
+}
+
+.welcome-language {
   display: flex;
   justify-content: center;
+  width: 100%;
 }
 
-.welcome > :nth-child(1) > div > img {
-  height: 64px;
-  width: 64px;
+.welcome-language .has-select {
+  width: 260px;
 }
 
-.welcome > :nth-child(1) > div > span {
-  font-size: 48px;
-  padding-left: 12px;
+.welcome-language select {
+  height: 40px;
 }
 
-body[dir=rtl] .welcome > :nth-child(1) > div > span {
-  padding-left: 0;
-  padding-right: 12px;
-}
-
-.welcome > :nth-child(1) > span {
-  font-family: 'Noto Sans Light', 'Noto Sans Arabic Light',
-    'Noto Sans CJK KR Light',
-    'Noto Sans Devanagari Light',
-    'Noto Sans Gujarati Light', 'Noto Sans Gurmukhi Light',
-    'Noto Sans JP Light', 'Noto Sans Hebrew Light';
-  font-size: 20px;
-  line-height: 30px;
-}
-
-.welcome > :last-child {
+.welcome-actions {
+  align-items: center;
   display: flex;
-  margin-top: 26px;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  padding-top: 8px;
+  width: 100%;
 }
 
-.welcome > :last-child > :last-child {
-  margin-left: auto;
+.welcome-actions-right {
+  display: flex;
+  gap: 10px;
 }
 
-body[dir=rtl] .welcome > :last-child > :last-child {
-  margin-left: 0;
-  margin-right: auto;
-}
-
-.welcome input[type="radio"] + label:before,
-body[dir=rtl] .welcome input[type="radio"] + label:before {
-  display: block;
-  margin: 0 auto;
-}
-
-select {
-  min-height: 50vh;
-  padding-left: 8px;
-  text-align: center;
-  width: 70%;
+body[dir=rtl] .welcome-actions {
+  flex-direction: row-reverse;
 }

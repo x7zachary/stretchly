@@ -1,12 +1,6 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg">
-  <title>Prefs / Toolbar Icon / Quotes</title>
-  <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-    <rect x="4" y="2" width="24" height="28" rx="3.5" fill="#979797"></rect>
-    <rect x="5.8" y="3.8" width="20.4" height="24.4" rx="2" fill="#FEFFD4"></rect>
-    <rect x="9" y="8.5" width="14" height="2.2" rx="1.1" fill="#478484"></rect>
-    <rect x="9" y="13.5" width="14" height="2.2" rx="1.1" fill="#979797"></rect>
-    <rect x="9" y="18.5" width="10" height="2.2" rx="1.1" fill="#979797"></rect>
-    <circle cx="22.5" cy="22.5" r="2.5" fill="#CC0000"></circle>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1F5E5B" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 4.5h11a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2v-13Z"/>
+  <line x1="9" y1="9" x2="14.5" y2="9"/>
+  <line x1="9" y1="13" x2="14.5" y2="13"/>
+  <path d="M18 16.5h1.5a1.5 1.5 0 0 1 0 3H18"/>
 </svg>

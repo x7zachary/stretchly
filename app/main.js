@@ -1,6 +1,6 @@
 import {
   app, nativeTheme, BrowserWindow, Menu, ipcMain,
-  screen, shell, dialog, globalShortcut, Tray,
+  shell, dialog, globalShortcut, Tray,
   powerMonitor
 } from 'electron'
 import { EventEmitter } from 'node:events'
@@ -744,18 +744,24 @@ function startProcessWin () {
   })
 }
 
+function getAdaptiveWindowBackground () {
+  return nativeTheme.shouldUseDarkColors ? '#111316' : '#F7F5F0'
+}
+
 function createWelcomeWindow (isAppStart = true) {
   if (settings.get('isFirstRun') && isAppStart) {
     const modalPath = 'file://' + join(__dirname, '/welcome.html')
     welcomeWin = new BrowserWindow({
-      x: displayManager.getDisplayX(-1, 1000),
-      y: displayManager.getDisplayY(-1, 750),
-      width: 1000,
-      height: 750,
+      x: displayManager.getDisplayX(-1, 820),
+      y: displayManager.getDisplayY(-1, 560),
+      width: 820,
+      height: 560,
+      minWidth: 700,
+      minHeight: 480,
       show: false,
       autoHideMenuBar: true,
       icon: windowIconPath(),
-      backgroundColor: 'EDEDED',
+      backgroundColor: getAdaptiveWindowBackground(),
       webPreferences: {
         preload: join(__dirname, './welcome-preload.mjs'),
         sandbox: false
@@ -779,13 +785,16 @@ function createAdvancedPreferencesWindow () {
   }
   const modalPath = 'file://' + join(__dirname, '/advanced-preferences.html')
   advancedPreferencesWin = new BrowserWindow({
-    x: displayManager.getDisplayX(-1, 735),
-    y: displayManager.getDisplayY(),
-    width: 735,
+    x: displayManager.getDisplayX(-1, 820),
+    y: displayManager.getDisplayY(-1, 640),
+    width: 820,
+    height: 640,
+    minWidth: 700,
+    minHeight: 520,
     show: false,
     autoHideMenuBar: true,
     icon: windowIconPath(),
-    backgroundColor: 'EDEDED',
+    backgroundColor: getAdaptiveWindowBackground(),
     webPreferences: {
       preload: join(__dirname, './advanced-preferences-preload.mjs'),
       sandbox: false
@@ -1516,20 +1525,19 @@ function createPreferencesWindow () {
     return
   }
   const modalPath = 'file://' + join(__dirname, '/preferences.html')
-  const maxHeight = screen
-    .getDisplayNearestPoint(screen.getCursorScreenPoint())
-    .workAreaSize.height * 0.9
   preferencesWin = new BrowserWindow({
     autoHideMenuBar: true,
     show: false,
     backgroundThrottling: false,
     icon: windowIconPath(),
-    width: 600,
-    height: 530,
-    maxHeight: Math.round(maxHeight),
-    x: displayManager.getDisplayX(-1, 600),
-    y: displayManager.getDisplayY(-1, 530),
-    backgroundColor: '#EDEDED',
+    width: 880,
+    height: 620,
+    minWidth: 760,
+    minHeight: 520,
+    resizable: true,
+    x: displayManager.getDisplayX(-1, 880),
+    y: displayManager.getDisplayY(-1, 620),
+    backgroundColor: getAdaptiveWindowBackground(),
     webPreferences: {
       preload: join(__dirname, './preferences-preload.mjs'),
       sandbox: false

@@ -9,7 +9,6 @@ const versionChecker = new VersionChecker()
 
 window.onload = async (e) => {
   let versionCheckStarted = false
-  const bounds = await window.stretchly.getWindowBounds()
   if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
     const imagesWithDarkVersion = document.querySelectorAll('[data-has-dark-version]')
     imagesWithDarkVersion.forEach(image => {
@@ -67,7 +66,6 @@ window.onload = async (e) => {
         document.querySelector('#windowsStore').innerHTML = await window.runtime.windowsStore() || false
         document.querySelector('#windowsPortable').innerHTML = await window.runtime.windowsPortable() || false
       }
-      setWindowHeight()
     }
   }
 
@@ -88,24 +86,24 @@ window.onload = async (e) => {
   document.querySelectorAll('.navigation a').forEach(element => {
     element.onclick = event => {
       event.preventDefault()
-      event.target.closest('.navigation').childNodes.forEach(link => {
-        if (link.classList) {
-          link.classList.remove('active')
-        }
+      const clickedLink = event.target.closest('a')
+      document.querySelectorAll('.navigation a').forEach(link => {
+        link.classList.remove('active')
       })
-      event.target.closest('a').classList.add('active')
+      clickedLink.classList.add('active')
 
-      const toBeDisplayed = document.querySelector(`.${event.target.closest('[data-section]').getAttribute('data-section')}`)
-      document.querySelectorAll('body > div:not(.custom-message)').forEach(section => {
-        if (section !== toBeDisplayed) {
+      const targetName = clickedLink.getAttribute('data-section')
+      document.querySelectorAll('.content > section[data-panel]').forEach(section => {
+        if (section.getAttribute('data-panel') !== targetName) {
           section.classList.add('hidden')
         } else {
           section.classList.remove('hidden')
         }
       })
 
+      const contentEl = document.querySelector('.content')
+      if (contentEl) contentEl.scrollTop = 0
       setSameWidths()
-      setWindowHeight()
     }
   })
 
@@ -124,7 +122,6 @@ window.onload = async (e) => {
     document.querySelectorAll('[data-strict-mode]').forEach(element => {
       element.classList.toggle('hidden', settings.hideStrictModePreferences)
     })
-    document.querySelector('#enablePostponeLong').closest('div').style.marginBottom = settings.hideStrictModePreferences ? '56px' : ''
     document.querySelectorAll('[data-preferences-file]').forEach(element => {
       element.classList.toggle('hidden', settings.hidePreferencesFileLocation)
     })
@@ -249,15 +246,13 @@ window.onload = async (e) => {
     })
 
     new HtmlTranslate(document).translate()
-    setWindowHeight()
+    setSameWidths()
   }
 
-  document.querySelectorAll('.sounds img').forEach(preview => {
+  document.querySelectorAll('.sounds .sound-preview').forEach(preview => {
     preview.onclick = () =>
-      window.stretchly.playSound(preview.closest('div').querySelector('input').value)
+      window.stretchly.playSound(preview.closest('.sounds').querySelector('input').value)
   })
-
-  setWindowHeight()
 
   document.querySelectorAll('.enabletype').forEach((element) => {
     element.onclick = async (event) => {
@@ -270,7 +265,7 @@ window.onload = async (e) => {
     }
   })
 
-  document.querySelector('.settings > div > button').onclick = (event) => {
+  document.querySelector('#restoreDefaultsBtn').onclick = () => {
     window.stretchly.restoreDefaults()
   }
 
@@ -284,10 +279,6 @@ window.onload = async (e) => {
       }
     }
   })
-
-  document.querySelector('[name="supportStretchly"]').onclick = () => {
-    window.electronApi.openExternal('https://hovancik.net/stretchly/sponsor')
-  }
 
   async function updateQuotesCountBadge (count) {
     const badge = document.querySelector('#quotesCountBadge')
@@ -310,13 +301,18 @@ window.onload = async (e) => {
     const banner = document.querySelector('#scheduleStatusBanner')
     if (!banner || !window.stretchly.getScheduleStatus) return
     const info = await window.stretchly.getScheduleStatus()
+    banner.classList.remove('is-active', 'is-paused', 'is-override', 'is-disabled')
     if (!info.scheduleEnabled) {
+      banner.classList.add('is-disabled')
       banner.textContent = await window.i18next.t('preferences.activeHours.statusDisabled')
     } else if (info.isSchedulePaused) {
+      banner.classList.add('is-paused')
       banner.textContent = info.statusText || await window.i18next.t('preferences.activeHours.statusInactive')
     } else if (info.tempOverride) {
+      banner.classList.add('is-override')
       banner.textContent = await window.i18next.t('preferences.activeHours.statusOverride')
     } else {
+      banner.classList.add('is-active')
       banner.textContent = await window.i18next.t('preferences.activeHours.statusActive')
     }
   }
@@ -368,29 +364,6 @@ window.onload = async (e) => {
   window.settings.onRenderSettings(renderSettings)
 
   document.querySelector('.version').innerHTML = await window.stretchly.getVersion()
-
-  function setWindowHeight () {
-    const classes = document.querySelector('body').classList
-    const scrollHeight = document.querySelector('body').scrollHeight
-    const availHeight = window.screen.availHeight
-    let height = null
-    if (classes.contains('win32')) {
-      if (scrollHeight + 40 > availHeight) {
-        height = availHeight
-      } else {
-        height = scrollHeight + 40
-      }
-    } else {
-      if (scrollHeight + 32 > availHeight) {
-        height = availHeight
-      } else {
-        height = scrollHeight + 32
-      }
-    }
-    if (height) {
-      window.stretchly.setWindowSize(bounds.width, height)
-    }
-  }
 
   function longBreakIntervalMinutes () {
     const miniBreakInterval = document.querySelector('#miniBreakEvery').value * 1
