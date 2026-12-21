@@ -145,7 +145,8 @@
 body {
   background: var(--main-bg-color);
   color: var(--main-color);
-  font-family: 'Noto Sans Regular', 'Noto Sans Arabic Regular',
+  font-family: 'Noto Sans Regular', 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC',
+    'Noto Sans Arabic Regular',
     'Noto Sans CJK KR Regular',
     'Noto Sans Devanagari Regular',
     'Noto Sans Gujarati Regular', 'Noto Sans Gurmukhi Regular',

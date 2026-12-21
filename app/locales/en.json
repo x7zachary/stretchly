@@ -20,7 +20,9 @@
     "cancel": "Cancel",
     "preferences": "Preferences",
     "advancedPreferences": "Advanced Preferences",
-    "syncPreferences": "Sync Preferences"
+    "syncPreferences": "Sync Preferences",
+    "tempEnableSchedule": "Enable breaks temporarily (ignore inactive hours)",
+    "restoreScheduleSleep": "Return to scheduled sleep"
   },
   "break": {
     "postpone": "Postpone this break",
@@ -33,6 +35,8 @@
     "nav": {
       "settings": "Settings",
       "schedule": "Schedule",
+      "activeHours": "Hours",
+      "quotes": "Quotes",
       "theme": "Theme",
       "about": "About",
       "heart": "Love Stretchly"
@@ -109,6 +113,37 @@
       "desc1": "Taking regular breaks when using a computer is scientifically proven to be important for your physical and mental well-being.",
       "desc2": "Stretchly is free. But you can lend your support by donating and help us continue to improve Stretchly and release other free software.",
       "supportStretchly": "Support Stretchly"
+    },
+    "activeHours": {
+      "enable": "Only enable breaks during scheduled active hours",
+      "statusActive": "Current status: Active (breaks enabled as scheduled)",
+      "statusInactive": "Current status: Outside active hours (silently paused)",
+      "statusOverride": "Current status: Temporarily enabled outside active hours",
+      "statusDisabled": "Current status: Active hours restriction disabled (all-day active)",
+      "daysLabel": "Active days:",
+      "day1": "Mon",
+      "day2": "Tue",
+      "day3": "Wed",
+      "day4": "Thu",
+      "day5": "Fri",
+      "day6": "Sat",
+      "day7": "Sun",
+      "slotsLabel": "Daily active time slots (enable 1 or 2 slots):",
+      "slot1": "Slot 1",
+      "slot2": "Slot 2",
+      "to": "to",
+      "hint": "Tip: Turn off Slot 2 when you only need a single daily time window. Entering an active window starts a fresh break interval; use the tray menu for one-off temporary overrides."
+    },
+    "quotes": {
+      "enable": "Show a random classical quote at the top of break windows",
+      "countBadge": "Total {{count}} quotes",
+      "addPlaceholder": "Type or paste new quote(s) (surrounding quotes removed automatically)",
+      "addBtn": "Add Quote",
+      "listLabel": "Quotes library (one quote per line, edit or delete freely):",
+      "saveBtn": "Save Changes",
+      "resetBtn": "Restore Default Quotes",
+      "resetConfirm": "Restore built-in classical quotes library? Your custom edits in the list will be replaced.",
+      "savedToast": "Saved!"
     }
   },
   "advancedPreferences": {
@@ -209,7 +244,18 @@
     "nextMiniBreak": "Next Mini break",
     "afterMiniBreak_one": "after {{count}} Mini break",
     "afterMiniBreak_other": "after {{count}} Mini breaks",
-    "resuming": "Resuming"
+    "resuming": "Resuming",
+    "outsideSchedule": "Outside active hours",
+    "nextActiveToday": "next active {{time}}",
+    "nextActiveTomorrow": "next active tomorrow {{time}}",
+    "nextActiveWeekday": "next active {{day}} {{time}}",
+    "weekday1": "Mon",
+    "weekday2": "Tue",
+    "weekday3": "Wed",
+    "weekday4": "Thu",
+    "weekday5": "Fri",
+    "weekday6": "Sat",
+    "weekday7": "Sun"
   },
   "miniBreakIdeas": {
     "aaa": {

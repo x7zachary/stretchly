@@ -2,10 +2,14 @@ import { formatTimeIn } from './utils.js'
 
 class StatusMessages {
   constructor ({ breakPlanner, settings, i18next, humanizeDuration }) {
-    this.reference = breakPlanner.scheduler.reference
+    this.reference = breakPlanner.scheduler ? breakPlanner.scheduler.reference : null
     this.doNotDisturb = breakPlanner.dndManager.isOnDnd
     this.appExclusionPause = breakPlanner.appExclusionsManager.isSchedulerCleared
-    this.timeLeft = breakPlanner.scheduler.timeLeft
+    this.outsideSchedule = breakPlanner.scheduleManager ? breakPlanner.scheduleManager.isOutsideSchedule : false
+    this.nextActiveInfo = (this.outsideSchedule && breakPlanner.scheduleManager)
+      ? breakPlanner.scheduleManager.getNextActiveInfo()
+      : null
+    this.timeLeft = breakPlanner.scheduler ? breakPlanner.scheduler.timeLeft : null
     this.timeToNextBreak = breakPlanner.timeToNextBreak
     this.isPaused = breakPlanner.isPaused
     this.breakNumber = breakPlanner.breakNumber
@@ -31,6 +35,23 @@ class StatusMessages {
           this.i18next.t('statusMessages.indefinitely')
         return message
       }
+    }
+
+    if (this.outsideSchedule) {
+      message += this.i18next.t('statusMessages.paused') + ' - ' + this.i18next.t('statusMessages.outsideSchedule')
+      if (this.nextActiveInfo) {
+        let nextLabel = ''
+        if (this.nextActiveInfo.dayOffset === 0) {
+          nextLabel = this.i18next.t('statusMessages.nextActiveToday', { time: this.nextActiveInfo.time })
+        } else if (this.nextActiveInfo.dayOffset === 1) {
+          nextLabel = this.i18next.t('statusMessages.nextActiveTomorrow', { time: this.nextActiveInfo.time })
+        } else {
+          const dayName = this.i18next.t(`statusMessages.weekday${this.nextActiveInfo.weekday}`)
+          nextLabel = this.i18next.t('statusMessages.nextActiveWeekday', { day: dayName, time: this.nextActiveInfo.time })
+        }
+        message += `（${nextLabel}）`
+      }
+      return message
     }
 
     if (this.doNotDisturb) {

@@ -1,6 +1,7 @@
 import VersionChecker from './utils/versionChecker.js'
 import { setSameWidths } from './utils/sameWidths.js'
 import HtmlTranslate from './utils/htmlTranslate.js'
+import { normalizeQuotes } from './utils/quotesLoader.js'
 
 import './platform.js'
 
@@ -131,15 +132,61 @@ window.onload = async (e) => {
     message.textContent = settings.customPreferencesMessage
     message.classList.toggle('hidden', !settings.customPreferencesMessage)
 
-    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+    document.querySelectorAll('input[type="checkbox"]:not([data-schedule-day])').forEach(checkbox => {
       const isNegative = checkbox.classList.contains('negative')
       checkbox.checked = isNegative ? !settings[checkbox.value] : settings[checkbox.value]
       if (attachEvents) {
-        checkbox.onchange = (event) =>
-          window.settings.saveSetting(checkbox.value,
+        checkbox.onchange = async (event) => {
+          await window.settings.saveSetting(checkbox.value,
             isNegative ? !checkbox.checked : checkbox.checked)
+          if (checkbox.value.startsWith('schedule')) {
+            await refreshScheduleStatus()
+          }
+        }
       }
     })
+
+    const activeDays = Array.isArray(settings.scheduleDays) ? settings.scheduleDays.map(Number) : [1, 2, 3, 4, 5]
+    document.querySelectorAll('input[data-schedule-day]').forEach(dayCheckbox => {
+      const dayNum = Number(dayCheckbox.dataset.scheduleDay)
+      dayCheckbox.checked = activeDays.includes(dayNum)
+      if (attachEvents) {
+        dayCheckbox.onchange = async () => {
+          const selectedDays = Array.from(document.querySelectorAll('input[data-schedule-day]:checked'))
+            .map(el => Number(el.dataset.scheduleDay))
+            .sort((a, b) => a - b)
+          await window.settings.saveSetting('scheduleDays', selectedDays)
+          await refreshScheduleStatus()
+        }
+      }
+    })
+
+    ;['scheduleSlot1Start', 'scheduleSlot1End', 'scheduleSlot2Start', 'scheduleSlot2End'].forEach(timeId => {
+      const timeEl = document.querySelector(`#${timeId}`)
+      if (timeEl) {
+        timeEl.value = settings[timeId] || '09:00'
+        if (attachEvents) {
+          timeEl.onchange = async () => {
+            if (timeEl.value) {
+              await window.settings.saveSetting(timeId, timeEl.value)
+              await refreshScheduleStatus()
+            }
+          }
+        }
+      }
+    })
+
+    const quotesList = normalizeQuotes(Array.isArray(settings.quotes) ? settings.quotes : [])
+    const quotesTextarea = document.querySelector('#quotesTextarea')
+    if (quotesTextarea) {
+      quotesTextarea.value = quotesList.join('\n')
+    }
+    updateQuotesCountBadge(quotesList.length)
+    window.i18next.t('preferences.quotes.addPlaceholder').then(placeholder => {
+      const inputEl = document.querySelector('#newQuoteInput')
+      if (inputEl) inputEl.placeholder = placeholder
+    })
+    refreshScheduleStatus()
 
     document.querySelectorAll('input[type="radio"]').forEach(radio => {
       let value
@@ -240,6 +287,80 @@ window.onload = async (e) => {
 
   document.querySelector('[name="supportStretchly"]').onclick = () => {
     window.electronApi.openExternal('https://hovancik.net/stretchly/sponsor')
+  }
+
+  async function updateQuotesCountBadge (count) {
+    const badge = document.querySelector('#quotesCountBadge')
+    if (badge) {
+      badge.textContent = await window.i18next.t('preferences.quotes.countBadge', { count })
+    }
+  }
+
+  function showQuotesToast () {
+    const toast = document.querySelector('#quotesSavedToast')
+    if (!toast) return
+    toast.classList.remove('hidden')
+    clearTimeout(toast._hideTimer)
+    toast._hideTimer = setTimeout(() => {
+      toast.classList.add('hidden')
+    }, 1800)
+  }
+
+  async function refreshScheduleStatus () {
+    const banner = document.querySelector('#scheduleStatusBanner')
+    if (!banner || !window.stretchly.getScheduleStatus) return
+    const info = await window.stretchly.getScheduleStatus()
+    if (!info.scheduleEnabled) {
+      banner.textContent = await window.i18next.t('preferences.activeHours.statusDisabled')
+    } else if (info.isOutsideSchedule) {
+      banner.textContent = info.statusText || await window.i18next.t('preferences.activeHours.statusInactive')
+    } else if (info.tempOverride) {
+      banner.textContent = await window.i18next.t('preferences.activeHours.statusOverride')
+    } else {
+      banner.textContent = await window.i18next.t('preferences.activeHours.statusActive')
+    }
+  }
+
+  async function handleAddNewQuote () {
+    const inputEl = document.querySelector('#newQuoteInput')
+    const textarea = document.querySelector('#quotesTextarea')
+    if (!inputEl || !textarea) return
+    const incoming = normalizeQuotes(inputEl.value)
+    if (incoming.length === 0) return
+    const current = normalizeQuotes(textarea.value)
+    const merged = normalizeQuotes([...incoming, ...current])
+    textarea.value = merged.join('\n')
+    inputEl.value = ''
+    await window.settings.saveSetting('quotes', merged)
+    await updateQuotesCountBadge(merged.length)
+    showQuotesToast()
+  }
+
+  document.querySelector('#addQuoteBtn').onclick = handleAddNewQuote
+  document.querySelector('#newQuoteInput').addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault()
+      handleAddNewQuote()
+    }
+  })
+
+  document.querySelector('#saveQuotesBtn').onclick = async () => {
+    const textarea = document.querySelector('#quotesTextarea')
+    const normalized = normalizeQuotes(textarea.value)
+    textarea.value = normalized.join('\n')
+    await window.settings.saveSetting('quotes', normalized)
+    await updateQuotesCountBadge(normalized.length)
+    showQuotesToast()
+  }
+
+  document.querySelector('#resetQuotesBtn').onclick = async () => {
+    const confirmed = window.confirm(await window.i18next.t('preferences.quotes.resetConfirm'))
+    if (!confirmed) return
+    const defaults = await window.stretchly.resetDefaultQuotes()
+    const normalized = normalizeQuotes(defaults)
+    document.querySelector('#quotesTextarea').value = normalized.join('\n')
+    await updateQuotesCountBadge(normalized.length)
+    showQuotesToast()
   }
 
   const initialSettings = await window.settings.currentSettings()

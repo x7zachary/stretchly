@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <title>Prefs / Toolbar Icon / Active Hours</title>
+  <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <rect x="2" y="4" width="28" height="26" rx="4" fill="#979797"></rect>
+    <rect x="3.8" y="10" width="24.4" height="18.2" rx="2.5" fill="#F6F6F6"></rect>
+    <path d="M3.8,8 C3.8,6.78497355 4.78497355,5.8 6,5.8 L26,5.8 C27.2150264,5.8 28.2,6.78497355 28.2,8 L28.2,10 L3.8,10 L3.8,8 Z" fill="#478484"></path>
+    <rect x="8" y="1.5" width="3" height="6" rx="1.5" fill="#979797"></rect>
+    <rect x="21" y="1.5" width="3" height="6" rx="1.5" fill="#979797"></rect>
+    <rect x="6.5" y="13.5" width="19" height="4.2" rx="2.1" fill="#00AA00"></rect>
+    <rect x="6.5" y="20.5" width="13.5" height="4.2" rx="2.1" fill="#0055CC"></rect>
+  </g>
+</svg>

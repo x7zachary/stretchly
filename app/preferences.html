@@ -28,6 +28,18 @@
         <span data-i18next="preferences.nav.schedule"></span>
       </div>
     </a>
+    <a href="#" data-section="active-hours">
+      <div>
+        <img src="images/preferences/active-hours.svg">
+        <span data-i18next="preferences.nav.activeHours"></span>
+      </div>
+    </a>
+    <a href="#" data-section="quotes">
+      <div>
+        <img src="images/preferences/quotes.svg">
+        <span data-i18next="preferences.nav.quotes"></span>
+      </div>
+    </a>
     <a href="#" data-section="theme">
       <div>
         <img src="images/preferences/theme.svg">
@@ -449,6 +461,94 @@
     <div>
       <button type="button" name="supportStretchly" data-same-width-button
         data-i18next="preferences.heart.supportStretchly"></button>
+    </div>
+  </div>
+  <div class="active-hours hidden">
+    <div>
+      <input type="checkbox" value="scheduleEnabled" id="scheduleEnabled">
+      <label data-i18next="preferences.activeHours.enable" for="scheduleEnabled"></label>
+    </div>
+    <div class="schedule-status-banner" id="scheduleStatusBanner"></div>
+    <div>
+      <hr />
+    </div>
+    <div>
+      <div class="section-subtitle" data-i18next="preferences.activeHours.daysLabel"></div>
+      <div class="weekday-group">
+        <span>
+          <input type="checkbox" data-schedule-day="1" id="scheduleDay1">
+          <label data-i18next="preferences.activeHours.day1" for="scheduleDay1"></label>
+        </span>
+        <span>
+          <input type="checkbox" data-schedule-day="2" id="scheduleDay2">
+          <label data-i18next="preferences.activeHours.day2" for="scheduleDay2"></label>
+        </span>
+        <span>
+          <input type="checkbox" data-schedule-day="3" id="scheduleDay3">
+          <label data-i18next="preferences.activeHours.day3" for="scheduleDay3"></label>
+        </span>
+        <span>
+          <input type="checkbox" data-schedule-day="4" id="scheduleDay4">
+          <label data-i18next="preferences.activeHours.day4" for="scheduleDay4"></label>
+        </span>
+        <span>
+          <input type="checkbox" data-schedule-day="5" id="scheduleDay5">
+          <label data-i18next="preferences.activeHours.day5" for="scheduleDay5"></label>
+        </span>
+        <span>
+          <input type="checkbox" data-schedule-day="6" id="scheduleDay6">
+          <label data-i18next="preferences.activeHours.day6" for="scheduleDay6"></label>
+        </span>
+        <span>
+          <input type="checkbox" data-schedule-day="7" id="scheduleDay7">
+          <label data-i18next="preferences.activeHours.day7" for="scheduleDay7"></label>
+        </span>
+      </div>
+    </div>
+    <div>
+      <hr />
+    </div>
+    <div>
+      <div class="section-subtitle" data-i18next="preferences.activeHours.slotsLabel"></div>
+      <div class="time-slot-row">
+        <input type="checkbox" value="scheduleSlot1Enabled" id="scheduleSlot1Enabled">
+        <label data-i18next="preferences.activeHours.slot1" for="scheduleSlot1Enabled"></label>
+        <input type="time" id="scheduleSlot1Start" class="time-input">
+        <span data-i18next="preferences.activeHours.to"></span>
+        <input type="time" id="scheduleSlot1End" class="time-input">
+      </div>
+      <div class="time-slot-row">
+        <input type="checkbox" value="scheduleSlot2Enabled" id="scheduleSlot2Enabled">
+        <label data-i18next="preferences.activeHours.slot2" for="scheduleSlot2Enabled"></label>
+        <input type="time" id="scheduleSlot2Start" class="time-input">
+        <span data-i18next="preferences.activeHours.to"></span>
+        <input type="time" id="scheduleSlot2End" class="time-input">
+      </div>
+    </div>
+    <div>
+      <p class="hint-text" data-i18next="preferences.activeHours.hint"></p>
+    </div>
+  </div>
+  <div class="quotes hidden">
+    <div class="quotes-header-row">
+      <div>
+        <input type="checkbox" value="showQuotes" id="showQuotes">
+        <label data-i18next="preferences.quotes.enable" for="showQuotes"></label>
+      </div>
+      <span class="quotes-count" id="quotesCountBadge"></span>
+    </div>
+    <div class="quotes-add-row">
+      <input type="text" id="newQuoteInput" class="quote-text-input">
+      <button type="button" id="addQuoteBtn" class="push" data-i18next="preferences.quotes.addBtn"></button>
+    </div>
+    <div>
+      <div class="section-subtitle" data-i18next="preferences.quotes.listLabel"></div>
+      <textarea id="quotesTextarea" class="quotes-textarea" rows="9" spellcheck="false"></textarea>
+    </div>
+    <div class="quotes-actions-row">
+      <button type="button" id="saveQuotesBtn" class="push" data-i18next="preferences.quotes.saveBtn"></button>
+      <button type="button" id="resetQuotesBtn" data-i18next="preferences.quotes.resetBtn"></button>
+      <span id="quotesSavedToast" class="quotes-toast hidden" data-i18next="preferences.quotes.savedToast"></span>
     </div>
   </div>
 </body>

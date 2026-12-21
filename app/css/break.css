@@ -28,7 +28,8 @@ body.has-background-image {
   box-sizing: border-box;
   color: #FFFFFF;
   display: grid;
-  font-family: 'Noto Sans Light', 'Noto Sans Arabic Light',
+  font-family: 'Noto Sans Light', 'Microsoft YaHei UI Light', 'Microsoft YaHei UI', 'Microsoft YaHei',
+    'PingFang SC', 'Noto Sans Arabic Light',
     'Noto Sans CJK KR Light',
     'Noto Sans Devanagari Light',
     'Noto Sans Gujarati Light', 'Noto Sans Gurmukhi Light',
@@ -54,6 +55,18 @@ body.break-health-mode {
 
 .breaks > :nth-child(1) > progress {
   margin-top: 50px;
+}
+
+.breaks > :nth-child(1) > .break-quote {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 22px;
+  letter-spacing: 1.2px;
+  line-height: 36px;
+  margin: 0 auto 38px;
+  max-width: min(780px, 82vw);
+  opacity: 0.92;
+  padding-bottom: 16px;
+  text-align: center;
 }
 
 .breaks > :nth-child(1) >  .mini-break-idea {
@@ -110,6 +123,10 @@ body[dir=rtl] .breaks > :nth-child(2) > a img {
 
 .ffffff:not(.has-background-image) .breaks {
   color: #000000;
+}
+
+.ffffff:not(.has-background-image) .breaks > :nth-child(1) > .break-quote {
+  border-bottom-color: rgba(0, 0, 0, 0.2);
 }
 .ffffff:not(.has-background-image) .breaks > :nth-child(2) > a:hover {
   color: #ffffff;

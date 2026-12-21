@@ -22,6 +22,8 @@ import {
   shouldRelaunchWithX11, shouldSuggestX11OnWayland
 } from './utils/utils.js'
 import IdeasLoader from './utils/ideasLoader.js'
+import QuotesLoader from './utils/quotesLoader.js'
+import defaultQuotes from './utils/defaultQuotes.js'
 import BreaksPlanner from './breaksPlanner.js'
 import AppIcon from './utils/appIcon.js'
 import { UntilMorning } from './utils/untilMorning.js'
@@ -74,6 +76,7 @@ nativeTheme.on('updated', function theThemeHasChanged () {
 
 let miniBreakIdeas
 let longBreakIdeas
+let breakQuotes
 let backgroundImages
 let breakPlanner
 let appIcon = null
@@ -89,6 +92,7 @@ let syncPreferencesWin = null
 let settings
 let pausedForSuspendOrLock = false
 let nextIdea = null
+let nextQuote = null
 let lastBreak = null
 let danger = 0
 let updateChecker
@@ -501,6 +505,7 @@ async function initialize (isAppStart = true) {
     breakPlanner.appExclusionsManager.reinitialize(settings)
     breakPlanner.doNotDisturb(settings.get('monitorDnd'))
     breakPlanner.naturalBreaks(settings.get('naturalBreaks'))
+    breakPlanner.reinitializeSchedule()
     breakPlanner.nextBreak()
   }
 
@@ -561,6 +566,7 @@ async function initialize (isAppStart = true) {
   }
 
   loadIdeas()
+  loadQuotes()
 
   startProcessWin()
   createWelcomeWindow()
@@ -622,7 +628,8 @@ function onSuspendOrLock () {
   if (settings.get('pauseForSuspendOrLock')) {
     if (breakPlanner.isPaused || breakPlanner.dndManager.isOnDnd ||
       breakPlanner.naturalBreaksManager.isSchedulerCleared ||
-      breakPlanner.appExclusionsManager.isSchedulerCleared) {
+      breakPlanner.appExclusionsManager.isSchedulerCleared ||
+      breakPlanner.scheduleManager.isOutsideSchedule) {
       log.info('Stretchly: not pausing for suspendOrLock because paused already')
     } else {
       pausedForSuspendOrLock = true
@@ -636,6 +643,7 @@ function onSuspendOrLock () {
 
 function onResumeOrUnlock () {
   log.info('System: resume or unlock')
+  breakPlanner.scheduleManager.checkNow()
   if (pausedForSuspendOrLock) {
     pausedForSuspendOrLock = false
     resumeBreaks(false)
@@ -690,7 +698,8 @@ function trayIconPath () {
       breakPlanner.isPaused ||
       breakPlanner.dndManager.isOnDnd ||
       breakPlanner.naturalBreaksManager.isSchedulerCleared ||
-      breakPlanner.appExclusionsManager.isSchedulerCleared,
+      breakPlanner.appExclusionsManager.isSchedulerCleared ||
+      breakPlanner.scheduleManager.isOutsideSchedule,
     monochrome: settings.get('useMonochromeTrayIcon'),
     inverted: useDarkColors,
     darkMode: useDarkColors,
@@ -894,8 +903,12 @@ function startMiniBreak () {
   miniBreakWins = []
 
   const idea = nextIdea || (settings.get('ideas') ? miniBreakIdeas.randomElement : [''])
+  const quote = nextQuote !== null
+    ? nextQuote
+    : (settings.get('showQuotes') && breakQuotes ? breakQuotes.randomElement : '')
   nextIdea = null
-  lastBreak = { type: 'mini', idea }
+  nextQuote = null
+  lastBreak = { type: 'mini', idea, quote }
   const backgroundImage = backgroundImages.nextImage()
 
   if (!settings.get('silentNotifications')) {
@@ -927,7 +940,7 @@ function startMiniBreak () {
     }
     return [idea, startTime, breakDuration, strictMode,
       postponable, postponableDurationPercent,
-      calculateBackgroundColor(settings.get('miniBreakColor')), danger, settings.get('breakHealthMode'), backgroundImage]
+      calculateBackgroundColor(settings.get('miniBreakColor')), danger, settings.get('breakHealthMode'), backgroundImage, quote]
   })
 
   const contentDisplayId = displayManager.getContentDisplayId()
@@ -1080,8 +1093,12 @@ function startLongBreak () {
 
   const defaultNextIdea = settings.get('ideas') ? longBreakIdeas.randomElement : ['', '']
   const idea = nextIdea ? (nextIdea.map((val, index) => val || defaultNextIdea[index])) : defaultNextIdea
+  const quote = nextQuote !== null
+    ? nextQuote
+    : (settings.get('showQuotes') && breakQuotes ? breakQuotes.randomElement : '')
   nextIdea = null
-  lastBreak = { type: 'long', idea }
+  nextQuote = null
+  lastBreak = { type: 'long', idea, quote }
   const backgroundImage = backgroundImages.nextImage()
 
   if (!settings.get('silentNotifications')) {
@@ -1113,7 +1130,7 @@ function startLongBreak () {
     }
     return [idea, startTime, breakDuration, strictMode,
       postponable, postponableDurationPercent,
-      calculateBackgroundColor(settings.get('longBreakColor')), danger, settings.get('breakHealthMode'), backgroundImage]
+      calculateBackgroundColor(settings.get('longBreakColor')), danger, settings.get('breakHealthMode'), backgroundImage, quote]
   })
 
   const contentDisplayId = displayManager.getContentDisplayId()
@@ -1386,11 +1403,13 @@ function startLastBreakAgain () {
     log.info('Stretchly: not starting last break again, a break is running')
     return
   }
-  if (breakPlanner.isPaused || breakPlanner.dndManager.isOnDnd || breakPlanner.appExclusionsManager.isSchedulerCleared) {
+  if (breakPlanner.isPaused || breakPlanner.dndManager.isOnDnd ||
+      breakPlanner.appExclusionsManager.isSchedulerCleared || breakPlanner.scheduleManager.isOutsideSchedule) {
     log.info('Stretchly: not starting last break again, breaks are paused')
     return
   }
   nextIdea = lastBreak.idea
+  nextQuote = lastBreak.quote ?? null
   if (lastBreak.type === 'mini') {
     skipToMiniBreak()
   } else {
@@ -1428,15 +1447,22 @@ function loadIdeas () {
     miniBreakIdeasData = settings.get('miniBreakIdeas')
     log.info('Stretchly: loading custom break ideas from preferences file')
   } else {
-    const t = i18next.getFixedT('en')
-    miniBreakIdeasData = Object.keys(t('miniBreakIdeas',
-      { returnObjects: true }))
+    const activeLang = settings.get('language')
+    const langBundle = i18next.getResourceBundle(activeLang, 'translation')
+    const enT = i18next.getFixedT('en')
+    const miniSource = (langBundle && langBundle.miniBreakIdeas)
+      ? langBundle.miniBreakIdeas
+      : enT('miniBreakIdeas', { returnObjects: true })
+    const longSource = (langBundle && langBundle.longBreakIdeas)
+      ? langBundle.longBreakIdeas
+      : enT('longBreakIdeas', { returnObjects: true })
+
+    miniBreakIdeasData = Object.keys(miniSource)
       .map((item) => {
         return { data: i18next.t(`miniBreakIdeas.${item}.text`), enabled: true }
       })
 
-    longBreakIdeasData = Object.keys(t('longBreakIdeas',
-      { returnObjects: true }))
+    longBreakIdeasData = Object.keys(longSource)
       .map((item) => {
         return { data: [i18next.t(`longBreakIdeas.${item}.title`), i18next.t(`longBreakIdeas.${item}.text`)], enabled: true }
       })
@@ -1445,6 +1471,12 @@ function loadIdeas () {
 
   longBreakIdeas = new IdeasLoader(longBreakIdeasData).ideas()
   miniBreakIdeas = new IdeasLoader(miniBreakIdeasData).ideas()
+}
+
+function loadQuotes () {
+  const quotesData = settings.get('quotes')
+  breakQuotes = new QuotesLoader(Array.isArray(quotesData) ? quotesData : defaultQuotes).quotes()
+  log.info('Stretchly: loading break quotes')
 }
 
 function pauseBreaks (milliseconds) {
@@ -1595,7 +1627,8 @@ function getTrayMenuTemplate () {
     return trayMenu
   }
 
-  if (!(breakPlanner.isPaused || breakPlanner.dndManager.isOnDnd || breakPlanner.appExclusionsManager.isSchedulerCleared)) {
+  if (!(breakPlanner.isPaused || breakPlanner.dndManager.isOnDnd ||
+      breakPlanner.appExclusionsManager.isSchedulerCleared || breakPlanner.scheduleManager.isOutsideSchedule)) {
     let submenu = []
     if (settings.get('miniBreak')) {
       submenu = submenu.concat([{
@@ -1628,6 +1661,14 @@ function getTrayMenuTemplate () {
         updateTray()
       }
     })
+  } else if (breakPlanner.scheduleManager.isOutsideSchedule) {
+    trayMenu.push({
+      label: i18next.t('main.tempEnableSchedule'),
+      click: function () {
+        breakPlanner.enableScheduleOverride()
+        updateTray()
+      }
+    })
   } else if (!(breakPlanner.dndManager.isOnDnd || breakPlanner.appExclusionsManager.isSchedulerCleared)) {
     trayMenu.push({
       label: i18next.t('main.pause'),
@@ -1655,6 +1696,17 @@ function getTrayMenuTemplate () {
       accelerator: settings.get('resetBreaksShortcut') || null,
       click: resetBreaks
     })
+    if (breakPlanner.scheduleManager.tempOverride) {
+      trayMenu.push({
+        label: i18next.t('main.restoreScheduleSleep'),
+        click: function () {
+          if (miniBreakWins) miniBreakWins = breakComplete(false, miniBreakWins, 'mini')
+          if (longBreakWins) longBreakWins = breakComplete(false, longBreakWins, 'long')
+          breakPlanner.disableScheduleOverride()
+          updateTray()
+        }
+      })
+    }
   }
 
   trayMenu.push({
@@ -1789,6 +1841,14 @@ ipcMain.on('save-setting', function (event, key, value) {
 
   settings.set(key, value)
 
+  if (key.startsWith('schedule')) {
+    breakPlanner.reinitializeSchedule()
+  }
+
+  if (key === 'quotes' || key === 'showQuotes') {
+    loadQuotes()
+  }
+
   updateTray()
 })
 
@@ -1908,4 +1968,28 @@ ipcMain.handle('resolve-local-image', (event, filename) => {
 ipcMain.handle('resolve-local-audio', (event, filename) => {
   const audioPath = join(app.getPath('userData'), 'audio')
   return resolveLocalAudio(audioPath, filename)
+})
+
+ipcMain.handle('get-schedule-status', () => {
+  const sm = breakPlanner?.scheduleManager
+  const statusText = breakPlanner
+    ? new StatusMessages({
+      breakPlanner,
+      settings,
+      i18next,
+      humanizeDuration
+    }).trayMessage
+    : ''
+  return {
+    scheduleEnabled: Boolean(settings?.get('scheduleEnabled')),
+    isOutsideSchedule: Boolean(sm?.isOutsideSchedule),
+    tempOverride: Boolean(sm?.tempOverride),
+    statusText
+  }
+})
+
+ipcMain.handle('reset-default-quotes', () => {
+  settings.set('quotes', defaultQuotes)
+  loadQuotes()
+  return defaultQuotes
 })

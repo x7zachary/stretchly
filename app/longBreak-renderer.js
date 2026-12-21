@@ -6,7 +6,7 @@ import './platform.js'
 
 window.onload = async (event) => {
   const [idea, started, duration, strictMode, postpone,
-    postponePercent, backgroundColor, danger, breakHealthMode, backgroundImage] = await window.breaks.getBreakData()
+    postponePercent, backgroundColor, danger, breakHealthMode, backgroundImage, quote] = await window.breaks.getBreakData()
 
   applyBreakBackground(backgroundImage)
 
@@ -36,6 +36,17 @@ window.onload = async (event) => {
   document.querySelector('#close').onclick = runOnce(() => window.breaks.finishBreak(manualAwaiting))
 
   document.querySelector('#postpone').onclick = runOnce(() => window.breaks.postponeBreak())
+
+  const quoteElement = document.querySelector('.break-quote')
+  const cleanQuote = typeof quote === 'string'
+    ? quote.trim().replace(/^[“”"'「」『』]+|[“”"'「」『』]+$/g, '').trim()
+    : ''
+  if (cleanQuote) {
+    quoteElement.textContent = cleanQuote
+    quoteElement.classList.remove('hidden')
+  } else {
+    quoteElement.classList.add('hidden')
+  }
 
   document.querySelector('.long-break-idea').innerHTML = window.breaks.sanitizeIdea(idea[0])
   document.querySelector('.long-break-text').innerHTML = window.breaks.sanitizeIdea(idea[1])

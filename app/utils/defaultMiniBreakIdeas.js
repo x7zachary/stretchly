@@ -1,206 +1,402 @@
 export default [
   {
-    data: 'Go grab a glass of water.',
+    data: '遵循 20-20-20 法则，望向 6 米外的远景，让紧绷的睫状肌彻底松弛。',
     enabled: true
   },
   {
-    data: 'Slowly look all the way left, then right.',
+    data: '轻闭双眼保持两秒，让上下眼睑完全贴合挤压睑板腺，再缓缓睁开，重复四次。',
     enabled: true
   },
   {
-    data: 'Slowly look all the way up, then down.',
+    data: '双手快速搓热，掌心微拱扣在眉骨与颧骨上遮光放松，注意掌心悬空切勿按压眼球。',
     enabled: true
   },
   {
-    data: 'Close your eyes and take few deep breaths.',
+    data: '保持头部不动，缓慢将视线移向视野最左侧停顿两秒，再柔和地移向视野最右侧。',
     enabled: true
   },
   {
-    data: 'Close your eyes and relax.',
+    data: '保持头部端正不动，缓慢把视线抬向天花板方向，再缓缓落向地面方向，重复三次。',
     enabled: true
   },
   {
-    data: 'Stretch your legs.',
+    data: '把目光投向窗外最远的一棵树或建筑轮廓，静静注视到休息结束，不必用力看清细节。',
     enabled: true
   },
   {
-    data: 'Stretch your arms.',
+    data: '竖起一根手指放在眼前一尺处看两秒，再立刻把视线切向窗外远方，交替对焦三次。',
     enabled: true
   },
   {
-    data: 'Is your sitting posture correct?',
+    data: '有意识地张嘴打一个深长的哈欠，借自然的生理反射刺激泪腺分泌，温柔滋润眼表。',
     enabled: true
   },
   {
-    data: 'Slowly turn head to side and hold for 10 seconds.',
+    data: '闭上双眼，让眼球在眼睑后轻柔缓慢地向左平移再向右平移，舒缓持续内聚的眼外肌。',
     enabled: true
   },
   {
-    data: 'Slowly tilt head to side and hold for 5-10 seconds.',
+    data: '闭上双眼，让眼球轻柔缓慢地向上看再向下看，动作保持轻缓，不追求酸胀拉扯感。',
     enabled: true
   },
   {
-    data: 'Stand from your chair and stretch.',
+    data: '伸直手臂测一下视距：眼睛离屏幕宜保持约一臂远（50 至 70 厘米），别不自觉凑近。',
     enabled: true
   },
   {
-    data: 'Refocus your eyes on an object at least 20 meters away.',
+    data: '检查显示器高度：屏幕顶端应平齐或略低于平视视线，微俯视能减少眼表泪液蒸发。',
     enabled: true
   },
   {
-    data: 'Take a moment to think about something you appreciate.',
+    data: '用双手食指指腹轻按眉头内侧的攒竹穴，沿眉弓骨缘温和向眉尾滑按，避开眼球软组织。',
     enabled: true
   },
   {
-    data: 'Take a moment to smile at being alive.',
+    data: '用中指指腹在两侧太阳穴轻轻画圈按揉五次，配合缓慢呼气，舒缓视疲劳引起的头胀。',
     enabled: true
   },
   {
-    data: 'A truly ergonomic workstation is one that you regularly push away from.',
+    data: '觉察一下自己是否正无意识地眯眼或皱眉？立刻松开眉心与眼周肌肉，让眼睑自然垂落。',
     enabled: true
   },
   {
-    data: 'Close your eyes and count your breaths.',
+    data: '转头望向室内有柔和自然光或绿植的角落，让双眼暂时脱离电子屏幕的高对比度背光。',
     enabled: true
   },
   {
-    data: 'Close your eyes and name the things you hear.',
+    data: '先看清显示器边框一秒，再看三米外的桌面或墙面，最后投向六米外远方，做三级跳焦。',
     enabled: true
   },
   {
-    data: 'Place your fingertips on your shoulders. Roll your shoulders forward for 10 seconds, then backward.',
+    data: '闭上眼睛，想象眼前是一片柔和深邃的夜空，让视网膜与视觉皮层享受二十秒无光休息。',
     enabled: true
   },
   {
-    data: 'Raise your right arm, stretch it over your head to the left, and hold for 10 seconds. Repeat on the other side.',
+    data: '刻意放慢眨眼节奏：轻闭眼默数“一、二”，感受温润泪液均匀铺满角膜，再自然睁开。',
     enabled: true
   },
   {
-    data: 'With your right hand, grab each finger of your left hand in turn and squeeze. Repeat on the other side.',
+    data: '观察屏幕表面是否有刺眼的灯光或窗户反光，微调屏幕倾角约 10 至 15 度避开眩光。',
     enabled: true
   },
   {
-    data: 'Stand up and do a lunge. Hold for 10 seconds, then do the other leg.',
+    data: '如果刚才不得不凑近才能看清文字，待会儿记得把界面字号放大一号，减轻双眼调节负担。',
     enabled: true
   },
   {
-    data: 'Close your eyes and simply notice whatever arises in current moment, without judgement.',
+    data: '把视线从发光屏幕上移开，定定注视远处一面素色墙壁或走廊尽头，解开近距焦点锁定。',
     enabled: true
   },
   {
-    data: 'Focus every 20 minutes for 20 seconds on an object at 20 feet distance.',
+    data: '用大拇指与食指轻轻捏住鼻梁根部上方两侧的眶骨内缘，温和轻按三秒后松开，切勿压眼。',
     enabled: true
   },
   {
-    data: 'If you need help, ask for it.',
+    data: '保持头部不动，视线缓慢望向左上方，再斜向滑至右下方，轻柔唤醒斜向眼外肌协调性。',
     enabled: true
   },
   {
-    data: 'Do one thing at a time.',
+    data: '保持头部不动，视线缓慢望向右上方，再斜向滑至左下方，随后轻轻闭眼休息五秒钟。',
     enabled: true
   },
   {
-    data: 'Is your attention spent wisely?',
+    data: '专注盯屏时眨眼频率常暴跌一半以上，趁现在连续做五次完整、轻柔而缓慢的深眨眼。',
     enabled: true
   },
   {
-    data: 'Change your sitting posture.',
+    data: '望向窗外流动的云层或远处的天际线，放空聚焦意图，从精细阅读模式切换为广角视觉。',
     enabled: true
   },
   {
-    data: 'Expose your eyes to natural light.',
+    data: '双肘轻撑桌面，闭上双眼，用温热的指腹轻贴眉骨上方静息片刻，让紧绷的额肌与眼周回暖。',
     enabled: true
   },
   {
-    data: 'With your eyes closed, slowly and gently raise your eyes to the ceiling and back down to the floor.',
+    data: '若你使用双显示器，检查主屏是否正对鼻尖，减少双眼与颈部长时间偏向一侧的不对称疲劳。',
     enabled: true
   },
   {
-    data: 'With your eyes closed, slowly and gently move your eyes to the left, then slowly to the right.',
+    data: '闭上双眼，在心里轻轻告诉眼周肌肉“松下来”，感受眼球像漂浮在温水里一样彻底卸力。',
     enabled: true
   },
   {
-    data: 'Shake your hands out to get some relief.',
+    data: '用食指指腹沿下眼眶骨边缘，从内向外轻柔点按三次，注意只停留在骨骼上，绝不触压眼球。',
     enabled: true
   },
   {
-    data: 'One at a time, touch the tip of each finger to the tip of your thumb so they make an O-shape.',
+    data: '视线离开屏幕，找一件六米外颜色柔和的静物，一边看着它一边做三次深长的鼻吸口呼。',
     enabled: true
   },
   {
-    data: 'Make a fist and then slide your fingers up until they point toward the ceiling, like you\'re telling someone to stop.',
+    data: '轻闭双眼，上下眼皮像羽毛相触般闭合再极轻微抿一下睑缘，帮助脂质层锁住眼表水分。',
     enabled: true
   },
   {
-    data: 'Make a fist and then fan your fingers out and stretch them as far as you can.',
+    data: '看一眼桌上的水杯两秒，再抬头望向房间最远的对角线角落十秒，温和锻炼晶状体弹性。',
     enabled: true
   },
   {
-    data: 'Sit tall, arms hanging at your sides, and slowly rotate neck in one direction in a large circle.',
+    data: '检查空调或风扇出风口是否正对着脸吹？避开直吹气流能显著减缓角膜表面泪膜破裂蒸发。',
     enabled: true
   },
   {
-    data: 'Stand tall and slowly tilt your head toward the shoulder using the same hand until you feel a stretch.',
+    data: '闭上眼睛，眉心舒展，嘴角微微上扬一丝弧度，带动眼轮匝肌与面颊小肌群同步松弛下来。',
     enabled: true
   },
   {
-    data: 'Stand tall with your arms by your side. Squeeze your shoulder blades together and hold.',
+    data: '望向远处景物的同时，试着用余光感知两侧视野的宽度，从狭窄的盯屏聚光灯回到全景视觉。',
     enabled: true
   },
   {
-    data: 'Stand tall with your arms raised along your shoulders. Move hands slightly behind your back, hold for a second and return.',
+    data: '用无名指指腹轻点眉尾外侧丝竹空穴，温和停留五秒并缓缓呼气，缓解久看屏幕的眼角紧绷。',
     enabled: true
   },
   {
-    data: 'Sit on the edge of your chair, twist your torso to one side and hold for 10-15 seconds. Repeat on the other side.',
+    data: '先闭眼五秒隔绝光线，再睁眼直视远方十五秒，用“一闭一望”给疲劳的视神经按下刷新键。',
     enabled: true
   },
   {
-    data: 'Stand up and put one foot on a nearby object, like a chair or step stool. Keep your knee bent and hold for 10-15 seconds. Repeat with the other foot.',
+    data: '看屏幕时若觉得刺眼或费力，留意屏幕亮度是否与周围光线匹配，避免在暗处看高亮屏幕。',
     enabled: true
   },
   {
-    data: 'Stand with your feet shoulder-width apart, lower your body down as if you were sitting back into a chair, then stand back up. Repeat several times.',
+    data: '保持下巴平稳，视线在远处缓慢画一个轻柔的横向“∞”字轨迹，随后闭眼静息五秒钟。',
     enabled: true
   },
   {
-    data: 'Stand with your back and hands on a wall, then slowly move your arms up and down as if you were making snow angels.',
+    data: '将目光投向窗外绿叶或柔和远景，不追逐任何移动文字，让负责精细辨认的黄斑区歇口气。',
     enabled: true
   },
   {
-    data: 'Stand facing a wall and place your hands on it, then do several push-ups.',
+    data: '连续做三次“慢闭眼两秒—轻睁眼两秒”，纠正盯屏时常见的半眨眼习惯，守护角膜湿润。',
     enabled: true
   },
   {
-    data: 'Sit on the edge of your chair and extend one leg straight out in front of you, holding for 10-15 seconds. Repeat with the other leg.',
+    data: '端起手边的水杯小口喝点温水，同时抬眼望向房间最远处，给身体黏膜与双眼同步润泽。',
     enabled: true
   },
   {
-    data: 'Stand facing a wall, put one foot back and the other foot forward, then lean into the wall. Repeat with the other leg.',
+    data: '食指与中指并拢，轻柔点按眉毛正中央的鱼腰穴五秒，舒缓不自觉挑眉凝视带来的眼眶酸沉。',
     enabled: true
   },
   {
-    data: 'Hold one arm straight up, then use the other arm to gently push the elbow of the first arm towards your head. Hold for 10-15 seconds. Repeat with the other arm.',
+    data: '把视线从密密麻麻的字里行间抽离，静静看一会儿远处物体的整体光影，不做任何文字阅读。',
     enabled: true
   },
   {
-    data: 'Tilt your head to one side, then to the other side, and then gently tilt it forward and backward.',
+    data: '搓热双手后轻覆在闭合的眼眶骨骼外，在温暖微暗中做两次绵长呼吸，缓解睫状肌持续痉挛。',
     enabled: true
   },
   {
-    data: 'Reach one arm across your chest, hold onto the elbow with the other hand, and gently pull it in towards your chest. Repeat with the other arm.',
+    data: '交替注视伸直手臂的大拇指与六米外的墙面标志两轮，最后把目光停在最远处直到休息结束。',
     enabled: true
   },
   {
-    data: 'Stand up, put one foot on a nearby object, like a chair or step stool, and reach down to touch your toes. Repeat with the other leg.',
+    data: '轻轻闭上双眼，放松额头、眼皮与鼻根，体会眼球不再向外“使劲盯看”而是向眼窝深处安顿。',
     enabled: true
   },
   {
-    data: 'Stand in a doorway and place one arm on each side of the doorway, then gently lean forward until you feel a stretch in your chest.',
+    data: '转头看向离你最远的一扇门或窗户，顺便慢眨眼三次，让双眼内聚肌群与调节肌群一起归零。',
     enabled: true
   },
   {
-    data: 'Sit on the edge of a chair or on the floor, and place the soles of your feet together, gently pressing down with your elbows to stretch your inner thighs.',
+    data: '做三次麦肯基水平收下巴：平视前方不低头，将头部水平向后平移收出微双下巴，停两秒还原。',
+    enabled: true
+  },
+  {
+    data: '深吸一口气把双肩轻轻耸向耳垂，再随长长的呼气让肩膀像融化一样彻底下沉远离耳朵。',
+    enabled: true
+  },
+  {
+    data: '保持脊柱自然延展，轻柔地把两侧肩胛骨向后、向下收拢，像稳稳装进后裤兜里保持五秒。',
+    enabled: true
+  },
+  {
+    data: '觉察一下牙关是否正紧咬？立刻松开后槽牙，上下齿留出一丝缝隙，让舌尖轻抵上腭放松咬肌。',
+    enabled: true
+  },
+  {
+    data: '做两次“生理性叹息”：用鼻子深吸气后再短促补吸一小口，随后经口缓慢长叹出去，快速减压。',
+    enabled: true
+  },
+  {
+    data: '一手放在腹部，体验 4-4-4 缓呼吸：鼻吸四秒鼓起小腹，轻停四秒，再缓慢呼气四秒。',
+    enabled: true
+  },
+  {
+    data: '如果你正跷着二郎腿或交叉双脚踝，现在请解开双腿，让两脚平平稳稳踩实地面，端正骨盆。',
+    enabled: true
+  },
+  {
+    data: '坐在椅中伸直小腿或脚跟贴地，交替用力勾起脚尖再向下踩踏十次，用踝泵唤醒小腿静脉回流。',
+    enabled: true
+  },
+  {
+    data: '手臂向前平伸、掌心朝前指尖向上，用另一手轻柔将四指向身体方向微拉五秒，再换手重复。',
+    enabled: true
+  },
+  {
+    data: '练习手指肌腱滑动：五指并拢伸直，依次弯曲成钩拳、直角平拳、贴掌平拳与松拳，流畅做两遍。',
+    enabled: true
+  },
+  {
+    data: '双手轻柔握拳两秒，随后像打开折扇一样把十指尽力张开伸展五秒，重复三次缓解敲键僵硬。',
+    enabled: true
+  },
+  {
+    data: '用每根手指的指尖依次轻触同侧大拇指指尖，精准比出圆润的“O”形，来回两遍润滑拇指关节。',
+    enabled: true
+  },
+  {
+    data: '检查臀部是否滑到了椅子前半截？把臀部往后坐满椅面，让下背部稳稳贴靠椅背或腰托支撑。',
+    enabled: true
+  },
+  {
+    data: '双臂自然垂于身体两侧，松开手腕与手指，像甩掉指尖水珠一样轻柔抖动双臂十五秒。',
+    enabled: true
+  },
+  {
+    data: '坐直沉肩，下巴微收，缓慢将头水平转向左侧看肩头停五秒，再平稳转向右侧停五秒，切勿绕颈。',
+    enabled: true
+  },
+  {
+    data: '右手轻抓座椅右缘稳住肩膀，头部缓慢向左侧倾，感受右侧颈肩温和延展八秒，再换边。',
+    enabled: true
+  },
+  {
+    data: '检查正在敲键盘和握鼠标的手腕：保持手背与小臂大致平直，别让手腕长期悬空或压在硬桌沿。',
+    enabled: true
+  },
+  {
+    data: '松开紧攥鼠标的手，将双掌翻转朝上轻放在大腿上，伴随两次慢呼吸释放前臂旋前与内旋张力。',
+    enabled: true
+  },
+  {
+    data: '双手十指相扣翻转掌心向上举过头顶，收住腹部不塌腰，向上轻轻拔长脊柱并深呼吸一次。',
+    enabled: true
+  },
+  {
+    data: '双手指尖轻搭肩头，缓慢向后画大圆绕肩五次，重点感受胸口舒展打开与肩胛骨顺滑下沉。',
+    enabled: true
+  },
+  {
+    data: '感受臀部下方左右两侧坐骨：微调重心让两边坐骨均匀承重，头顶像被一根细线轻轻向上提拉。',
+    enabled: true
+  },
+  {
+    data: '做一次正中神经微滑动：侧伸单臂掌心朝上指尖微垂，同时头轻倾同一侧，温和交替两次不求酸麻。',
+    enabled: true
+  },
+  {
+    data: '闭上双眼，把注意力放到耳朵，不带评判地分辨此刻周围最远和最近的三种环境声音。',
+    enabled: true
+  },
+  {
+    data: '双手大臂贴近肋骨、屈肘九十度掌心朝上，缓慢将小臂向外打开成“W”字，激活上背姿势肌群。',
+    enabled: true
+  },
+  {
+    data: '坐在椅上做三次微幅骨盆滚动：吸气微微挺腰让骨盆前倾，呼气轻轻收腹让骨盆后倾，润滑腰骶。',
+    enabled: true
+  },
+  {
+    data: '右手拇指轻按左手掌心大鱼际肌画圈揉按八秒，再换左手按右手，缓解频繁按空格与触控板疲劳。',
+    enabled: true
+  },
+  {
+    data: '双手抱住肋骨两侧，用鼻子深吸气感受下肋向左右手掌方向横向推开，再缓慢呼气归位。',
+    enabled: true
+  },
+  {
+    data: '起身离开座椅站直五秒，轻轻收臀挺立，打断久坐静态负荷后再以端正姿态重新落座。',
+    enabled: true
+  },
+  {
+    data: '双脚踩稳地面，十根脚趾在鞋内用力抓地三秒再彻底张开放松，重复三次改善足底末梢循环。',
+    enabled: true
+  },
+  {
+    data: '坐直身体，右手扶左膝外侧，保持骨盆不动将胸廓温和转向左后方深呼吸一次，再换右侧。',
+    enabled: true
+  },
+  {
+    data: '把键盘和鼠标往身体方向拉近几厘米，让大臂自然垂在体侧，避免因前伸够鼠标牵拉肩颈。',
+    enabled: true
+  },
+  {
+    data: '鼻吸四秒，用嘴像吹蜡烛火苗一样细长缓慢地呼气六秒，重复两轮激活副交感神经平复心率。',
+    enabled: true
+  },
+  {
+    data: '右手依次轻捏左手每根手指两侧并向指尖轻捋一遍，再换手重复，唤醒指端细微血液循环。',
+    enabled: true
+  },
+  {
+    data: '双脚略微抬离地面两厘米，缓慢顺时针转脚踝三圈再逆时针转三圈，灵活僵硬的踝关节。',
+    enabled: true
+  },
+  {
+    data: '将双手十指相扣托在后脑勺，双肘向两侧温和展开，挺起胸口深吸一口气，抵消含胸驼背。',
+    enabled: true
+  },
+  {
+    data: '扫描一下面部微表情：松开紧锁的眉头、放松鼻翼与嘴角，给紧绷的神经系统发送安全信号。',
+    enabled: true
+  },
+  {
+    data: '手臂前伸手背朝上，另一手轻柔将手背向下微压五秒舒展前臂伸肌，换手各做一次缓解鼠标手。',
+    enabled: true
+  },
+  {
+    data: '坐姿双膝微分开，检查膝盖与脚踝是否大致呈九十度垂直，避免小腿长期后勾压迫腘窝血管。',
+    enabled: true
+  },
+  {
+    data: '单手举过头顶，身体向对侧轻轻侧弯五秒撑开侧肋肌群，换另一侧重复，让呼吸重新变深沉。',
+    enabled: true
+  },
+  {
+    data: '做一次尺神经温和放松：屈肘抬手在脸颊旁比出松弛的“OK”手势再放下，缓解肘部倚靠发麻。',
+    enabled: true
+  },
+  {
+    data: '哪怕再标准的人体工学坐姿也不宜久持不动，趁这二十秒把重心挪一挪，给受压软组织换个支点。',
+    enabled: true
+  },
+  {
+    data: '双肩自然下垂，头转向右斜前方四十五度并轻轻低头看向腋窝方向五秒，再换左侧温和舒展。',
+    enabled: true
+  },
+  {
+    data: '双手在胸前合十指尖向上，掌根保持贴合并缓缓下移至前臂微有拉伸感，温和保持十秒钟。',
+    enabled: true
+  },
+  {
+    data: '坐在椅子前缘伸直右腿、脚跟点地勾起脚尖保持八秒，再换左腿重复，唤醒下肢后链筋膜。',
+    enabled: true
+  },
+  {
+    data: '闭眼默数三次自然呼吸，吸气时感受脊柱轻轻向上生长，呼气时感受双肩与手肘沉向地面。',
+    enabled: true
+  },
+  {
+    data: '注意你握鼠标和敲按键的力度：其实只需两三成力气就能触发点击，下一段工作试着轻触操作。',
+    enabled: true
+  },
+  {
+    data: '双臂平举至胸前，掌心朝外十指相扣向前轻轻推出，微微含胸拉开两块肩胛骨之间的紧绷筋膜。',
+    enabled: true
+  },
+  {
+    data: '用双手中指轻揉耳垂后下方与下颌角之间的凹陷处，配合松开牙关，缓解专注时紧绷的颌面肌。',
+    enabled: true
+  },
+  {
+    data: '双脚全脚掌均匀踩地，膝盖朝向正前方不内扣不外撇，微收一点小腹为疲惫的腰椎分担压力。',
+    enabled: true
+  },
+  {
+    data: '放下手头未写完的那半句话，允许大脑在这二十秒里什么都不必推进，只是安静地坐着呼吸。',
     enabled: true
   }
 ]

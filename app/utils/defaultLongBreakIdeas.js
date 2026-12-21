@@ -1,146 +1,402 @@
 export default [
   {
-    data: ['Not alone', 'Do you find it hard to take a break alone? Try to do it with a co-worker. Aside from making it easier to stick to breaks, you will have a chance to get to know them better. Taking breaks together increases productivity.'],
+    data: ['麦肯基颈椎回缩', '坐直或站直，双眼平视前方不低头，将头部水平向后平移收出“双下巴”，停顿 3 秒后放松，重复 10 次，精准复位头前引并减轻下颈椎椎间盘压力。'],
     enabled: true
   },
   {
-    data: ['Step away', 'Do you ever notice how your brain can figure things out by itself? All it takes is to step away from the computer and take a break to think about something totally unrelated.'],
+    data: ['上斜方肌侧倾', '坐稳后右手抓住椅面边缘固定右肩下沉，左手轻搭头顶将头温和倾向左侧（切勿用力硬掰），保持 25 秒后换边，释放长期耸肩积聚的肩井酸痛。'],
     enabled: true
   },
   {
-    data: ['Microbreaks', 'Rest is a key component in ensuring the performance of the musculoskeletal system. Frequent breaks can decrease the duration of a task and help lower the exposure to ergonomic injury risk.'],
+    data: ['肩胛提肌拉伸', '沉住右肩，头部向左旋转约 45 度后轻轻低头看向左腋窝，左手搭后脑勺借手臂微重温和引导，保持 25 秒换侧，缓解转头卡顿与颈肩连接处酸胀。'],
     enabled: true
   },
   {
-    data: ['Meditation', 'Research studies suggest that mindfulness-based exercises help decrease anxiety, depression, stress, and pain, and help improve general health, mental health, and quality of life. Not sure how to start? There are numerous apps to help you out.'],
+    data: ['胸锁乳突肌舒展', '双手叠放按住右侧锁骨内上方皮肤向下轻拉（避开颈前软组织与血管），头部缓慢向左侧倾并微转向右上方，保持 20 秒换边，改善头前伸姿态。'],
     enabled: true
   },
   {
-    data: ['Blink', 'Looking at screens for a long time causes you to blink less, thus exposing your eyes to the air. Blink rapidly for a few seconds to refresh the tear film and clear dust from the eye surface.'],
+    data: ['枕下肌群松解', '双肘撑桌，用大拇指指腹托住后脑勺颅底两侧的风池穴凹陷，让头部自重轻靠指腹，缓慢做极小幅度的微点头 1 分钟，缓解视源性与颈源性头痛。'],
     enabled: true
   },
   {
-    data: ['Ergonomics', 'Improper height and angle of the keyboard, mouse, monitor or working surface can cause health problems. Take some time to read about desk ergonomics.'],
+    data: ['深层颈屈肌激活', '背靠墙壁自然站立，后脑勺轻触墙面，水平微收下巴并做极轻柔的“毫米级点头”，保持 5 秒放松，重复 8 次，唤醒颈椎前侧深层稳定肌群。'],
     enabled: true
   },
   {
-    data: ['Move', 'There are a lot of ways you can exercise within your office. Try marching in place or doing desk push-ups.'],
+    data: ['颈部水平慢旋转', '保持脊柱挺直、下巴微收，缓慢将头水平转向左侧看肩头停 5 秒，再转向右侧停 5 秒，往返 6 次；全程不后仰不绕圈，安全润滑颈椎关节。'],
     enabled: true
   },
   {
-    data: ['Change', 'Do you have a stability ball or standing work desk? Consider replacing your desk chair with them for a while.'],
+    data: ['斜角肌呼吸舒展', '左手按住右侧第一肋与锁骨下方，头微倾向左侧，用鼻子吸气后经口细长呼气感受肋骨下沉，保持 4 次深呼吸后换边，减轻颈侧神经血管束紧绷。'],
     enabled: true
   },
   {
-    data: ['Notice', 'Are you daydreaming or having trouble focusing? It is a sign that you need to take a break.'],
+    data: ['双手托脑等长功', '双手十指相扣托住后脑勺，下巴水平微收，仅用两成力气向后轻顶手掌进行等长对抗 5 秒后放松，重复 6 次，温和恢复颈后深层肌群张力平衡。'],
     enabled: true
   },
   {
-    data: ['Tech', 'How about taking a no-tech walk?'],
+    data: ['咬肌下颌松解', '上下牙齿微微分开、舌尖轻抵上腭，用双手中指和无名指指腹在面颊后方咬肌处轻柔画圈揉按 1 分钟，释放高强度专注时无意识紧咬牙关的张力。'],
     enabled: true
   },
   {
-    data: ['Metabolism', 'Emerging research shows that sitting for long periods of time contributes to risk of metabolic syndrome, heart attack and stroke risk and overall death risk, among others. Taking regular walking breaks can help your circulation, working to counteract some of those problems.'],
+    data: ['耸肩慢沉离心法', '吸气时用五成力气将双肩缓慢提向耳朵保持 2 秒，呼气时用 6 秒时间极慢地让肩膀沉到最低点，重复 6 次，打破斜方肌持续微收缩痉挛。'],
     enabled: true
   },
   {
-    data: ['Active Meetings', 'How about moving meetings from the conference room to the concourse? Walking not only burns calories but it may even foster a sense of collaboration.'],
+    data: ['颈后筋膜轻延展', '坐直收稳胸椎，先做微收下巴，再缓慢低头让下巴靠近胸骨上方，双手轻搭头后仅借手掌微重停留 20 秒（切勿猛压颈椎），舒展紧绷颈后肌群。'],
     enabled: true
   },
   {
-    data: ['Fruit', 'Take your time and eat some fruit. Slowly. Notice the flavor, the texture, the freshness.'],
+    data: ['眉弓额肌推抹', '洗净双手后，用双手指腹从眉心印堂开始沿眉弓骨和前额缓慢向两侧太阳穴轻推 8 次，全程避开眼球，有效抚平盯屏皱眉引发的前额紧绷感。'],
     enabled: true
   },
   {
-    data: ['Bathrooms', 'Walk to the farthest bathroom in the worksite facility when going to the restroom.'],
+    data: ['耳廓筋膜提拉', '用拇指和食指捏住双耳耳垂、耳轮至耳尖依次轻柔向外提拉揉捏 1 分钟，微热即可；丰富的耳周神经末梢能联动放松颞肌与侧头皮紧张筋膜。'],
     enabled: true
   },
   {
-    data: ['Coffee break', 'Going on coffee break? Consider doing a 5-minute walk every time you go for one.'],
+    data: ['头皮指腹梳抓', '十指微曲用指腹（不用指甲）从前额发际线沿头顶缓慢点按梳理至后脑枕骨下缘，重复 10 遍，改善头皮微循环，扫除用脑过度后的紧箍沉闷感。'],
     enabled: true
   },
   {
-    data: ['Colleagues', 'Do not email or message office colleagues, walk to their desks to communicate with them.'],
+    data: ['眼颈分离协调', '伸出大拇指立于眼前一臂处，视线稳稳锁定指尖，头部极缓慢地左右微转 15 度各 5 次，温和解耦盯屏固化的眼颈僵硬联动并唤醒前庭系统。'],
     enabled: true
   },
   {
-    data: ['Learning', 'In a study of healthy volunteers, NIH researchers found that taking short breaks, early and often, may help our brains learn new skills.'],
+    data: ['锁骨下肌揉按', '用左手指腹在右侧锁骨正下方的凹陷处横向轻柔按揉 30 秒，配合右肩缓慢向后绕动，完成后换边，松解因长期含胸敲键盘缩短的锁骨下筋膜。'],
     enabled: true
   },
   {
-    data: ['Exercise', 'Evidence suggests small amounts of regular exercise can bring dramatic health benefits, including measurably reducing stress.'],
+    data: ['靠墙体态校准', '脚跟离墙半脚站立，臀部、上背与后脑勺同时轻贴墙面，收小腹、沉双肩、掌心朝前保持 45 秒，给大脑重新校准无头前引的标准直立本体感觉。'],
     enabled: true
   },
   {
-    data: ['Repeat', 'Have you found your stretch-ly-routine? Do not forget to repeat it for more than once to better fight effects of prolonged sitting.'],
+    data: ['交叉揉捏肩井', '左手跨过胸前搭在右侧颈根与肩峰之间的肌肉束上，四指与掌根相对轻捏慢揉 40 秒，同时右臂自然垂落轻轻前后摆动，换右手松解左侧肩颈。'],
     enabled: true
   },
   {
-    data: ['Wrist and forearm', 'Extend your arms with the palms facing towards you, then slowly rotate the hands four times clockwise, then four times counter-clockwise.'],
+    data: ['太阳穴颞肌放松', '张口微松下颌，四指指腹贴在耳朵上方的鬓角颞肌区域，由下向上、由前向后缓慢画圈揉按 45 秒，缓解视觉过载与精神紧绷诱发的偏侧头胀。'],
     enabled: true
   },
   {
-    data: ['Back stretching', 'Join your hands behind your head, then lift them together up above your head ending with your palms facing upward.'],
+    data: ['椅背胸椎伸展', '坐满椅面双脚踩稳，双手十指相扣托住后脑勺保护颈椎，收紧核心防塌腰，以椅背上缘为支点将中上背部温和向后仰展，深吸气停 5 秒，重复 6 次。'],
     enabled: true
   },
   {
-    data: ['Mobilize', 'For every thirty minutes of stagnation, you should have at least one minute of stimulation.'],
+    data: ['门框胸大肌拉伸', '站在门框旁，双臂屈肘 90 度将小臂贴靠门框两侧，收腹挺胸向前迈出半步，直到胸口前侧感到温和舒展，保持 30 秒，有力纠正含胸圆肩姿态。'],
     enabled: true
   },
   {
-    data: ['7 Minute Workout', 'This workout packs in a full-body exercise routine in a fraction of the time. But as with any exercise, be careful. There are numerous apps to get you started.'],
+    data: ['门框胸小肌拉伸', '站在门框处将手肘抬高于肩（约呈 120 度）贴稳门框，缓慢前移重心保持 25 秒，精准松解牵拉肩胛骨前倾并易压迫臂丛神经的深层胸小肌。'],
     enabled: true
   },
   {
-    data: ['Pulse', ' Raise your pulse rate to 120 beats per minute for 20 straight minutes four or five times a week doing anything you enjoy. Regularly raising your heart rate results in improved cardiovascular health.'],
+    data: ['靠墙天使', '背靠墙站立，上背与臀部贴墙、微收下腹，双臂屈肘成“投降”状贴墙，缓慢沿墙向上滑举再下拉成 W 字，重复 10 次，强化肩胛骨稳定肌群。'],
     enabled: true
   },
   {
-    data: ['Take the stairs ', 'Studies have shown that stair climbing, which is considered vigorous-intensity physical activity, burns more calories per minute than jogging.'],
+    data: ['站立猫牛式波动', '双脚与髋同宽站立、双膝微屈双手扶大腿：吸气时展胸沉肩微抬头，呼气时含胸拱起上背低头看肚脐，缓慢波动 8 次，逐节滋润僵硬胸腰椎关节。'],
     enabled: true
   },
   {
-    data: ['Make art', 'Art therapy is known to have great mental health benefits, especially when it comes to stress management. How about writing a quick poem, taking a picture or painting something small?'],
+    data: ['W字肩外旋激活', '自然站立屈肘贴近体侧，大拇指朝外，呼气时夹紧两侧肩胛骨带动小臂向外展开成“W”字停 3 秒，重复 12 次，唤醒对抗驼背的菱形肌与下斜方肌。'],
     enabled: true
   },
   {
-    data: ['Declutter', 'A clean space helps your focus at work and is often linked to positive emotions like happiness.'],
+    data: ['过顶背阔肌侧屈', '站立双脚与肩同宽，左手抓住右手腕向上拔长举过头顶，身体温和向左侧弯，向右侧肋骨深吸气 3 次后换边，充分拉开背阔肌与肋间呼吸肌。'],
     enabled: true
   },
   {
-    data: ['Lunch outside', 'Nature is linked to positive emotions and decreased stress and anxiety. Whenever possible, try to take your daily lunch break outside, surrounded by some greenery.'],
+    data: ['鹰式手臂拉后囊', '右臂在上、左臂在下于胸前交叉弯曲，尽量让双小臂缠绕掌心相贴，保持沉肩并将双肘缓慢上抬两厘米保持 25 秒后换边，深层舒展肩关节后囊。'],
     enabled: true
   },
   {
-    data: ['Public transport', 'If you use public transport regularly, you can stand instead of sitting. If it is possible, try to replace as many of your daily trips as possible with walking or cycling.'],
+    data: ['坐姿翻书转胸椎', '坐稳椅面双膝夹紧固定骨盆不转，双手轻搭脑后，吸气拔高脊柱，呼气带动胸廓与手肘缓慢转向右侧停 3 秒，左右交替各 6 次，恢复胸椎旋转度。'],
     enabled: true
   },
   {
-    data: ['Yawning', 'Yawning can be really helpful, as it produces tears to help moisten and lubricate the eyes.'],
+    data: ['背后扣手展胸', '站直身体，双手在身后十指相扣，掌根轻合、手肘微伸，缓慢将双肩向后向下拉开胸口（注意微收肋骨不挺肚子塌腰），保持 25 秒并深呼吸。'],
     enabled: true
   },
   {
-    data: ['Focus change', 'Hold one finger close to the eye and focus on it. Slowly move the finger away, focus far into the distance and then back to the finger. Bring the finger back and focus on something far away.'],
+    data: ['扶桌屈髋延胸背', '双手搭稳办公桌边缘，向后退两步双脚分开，微屈双膝屈髋俯身，让胸口自然下沉、头部夹在双臂间与脊柱成直线，保持 30 秒拉长整条背部链。'],
     enabled: true
   },
   {
-    data: ['Palming', 'While seated, brace elbows on the desk and close to the desk edge. Let your weight fall forward and cup hands over eyes. Close your eyes and inhale slowly through nose and hold for few seconds. Continue deep breathing.'],
+    data: ['三角肌后束拉伸', '站直沉住右肩不耸起，将伸直的右臂水平横过胸前，用左手托住右肘外侧温和向胸口拉近，感受肩后侧舒展保持 25 秒，再换左臂对称放松。'],
     enabled: true
   },
   {
-    data: ['Hand squeezes', 'Squeeze a pair of balled-up socks or a soft rubber ball, hold for 5 seconds. Repeat whole process a few times.'],
+    data: ['过顶肱三头拉伸', '右臂举过头顶屈肘，让右手掌轻触左肩胛上方，左手轻扶右肘向内微推保持 20 秒后换边；全程保持头部端正平视，切勿被手肘压成低头驼背。'],
     enabled: true
   },
   {
-    data: ['Slow Breathing', 'Emerging research suggests potential for use of controlled slow breathing techniques as a means of optimising physiological parameters that appear to be associated with health and longevity.'],
+    data: ['推墙激活前锯肌', '面对墙壁一臂远站立，双手撑墙做推墙俯卧撑，在推直手臂的末端继续把上背轻轻向后推饱满 2 秒，重复 10 次，改善肩胛骨内缘酸痛与翼状耸起。'],
     enabled: true
   },
   {
-    data: ['Imaginative visualization', 'Close your eyes and imagine yourself in a peaceful and calming place, such as a beach or a forest, focusing on the sights, sounds, and sensations of that environment.'],
+    data: ['YTW上背唤醒', '微屈膝屈髋前倾 30 度保持腰背平直，双臂依次斜上举成 Y 字、侧平举成 T 字、屈肘后收成 W 字，每式停 2 秒做 5 轮，全面唤醒上背肌群。'],
     enabled: true
   },
   {
-    data: ['Overwhelmed?', 'Try the 5-4-3-2-1 Grounding Technique: Identify 5 things you can see, 4 things you can touch, 3 things you can hear, 2 things you can smell, and 1 thing you can taste.'],
+    data: ['环抱双肩后背呼吸', '双手交叉紧紧环抱对侧肩膀，微低头含胸拉开两块肩胛骨，连续做 5 次深吸气，刻意把空气“吸进后背”，用胸廓内压由内向外撑松肩胛间筋膜。'],
+    enabled: true
+  },
+  {
+    data: ['扶墙转体展胸肩', '侧对墙壁站立，右手掌贴墙置于肩高略下位置、指尖朝后，保持沉肩并将身体缓慢转向左前方，感受胸肩连接处温和牵拉 25 秒，再换左侧练习。'],
+    enabled: true
+  },
+  {
+    data: ['招财猫肩袖润滑', '大臂微抬呈 45 度并稳住不动、屈肘 90 度，缓慢将小臂向上旋成招财猫状再向下温和内旋，重复 10 次，促进肩关节滑液循环，预防肩袖僵硬。'],
+    enabled: true
+  },
+  {
+    data: ['指尖触肩大绕圆', '站直并将双手指尖轻搭同侧肩峰，用手肘在空中缓慢向后画最大幅度的圆圈 10 次，上抬时吸气、向后向下沉肩时呼气，温和润滑肩锁与胸锁关节。'],
+    enabled: true
+  },
+  {
+    data: ['侧肋三维深呼吸', '站立将双手虎口卡在下肋骨两侧，鼻吸气 4 秒把两侧肋骨像手风琴一样横向推开手掌，缓呼气 6 秒感受肋骨内收下沉，做 6 轮恢复膈肌弹性。'],
+    enabled: true
+  },
+  {
+    data: ['祈祷式腕屈肌拉', '坐直或站立，双掌在胸前完全合十、指尖朝上，保持掌根紧贴的同时缓慢将双手向下移动，直到前臂内侧产生温和拉伸感，保持 25 秒舒缓敲键疲劳。'],
+    enabled: true
+  },
+  {
+    data: ['反向祈祷腕伸肌', '双手手背在胸前相对贴靠、指尖自然朝下，沉住双肩并轻柔地将手肘微微抬高，感受前臂外侧肌群温和延展，保持 25 秒，释放长期悬腕握鼠张力。'],
+    enabled: true
+  },
+  {
+    data: ['正中神经滑动', '右臂向体侧平伸、掌心朝上并轻柔伸腕，同时将头倾向右侧；随后屈肘收手并把头回正，流畅往返 6 次再换边，如牙线般温和滑动腕管神经，切忌强拉致麻。'],
+    enabled: true
+  },
+  {
+    data: ['尺神经温和滑动', '沉肩坐直，单侧手掌朝上屈肘移向脸侧，拇指食指圈成“OK”状轻贴面颊旁，同时头部微倾向对侧停 1 秒后还原，每侧做 5 次，缓解小指无名指酸麻。'],
+    enabled: true
+  },
+  {
+    data: ['桡神经减压滑动', '自然站立，单臂垂于体侧向内旋转使掌心朝后、手腕轻柔向内微屈并向身后轻摆 15 度，配合对侧微倾头往返 5 次换边，舒缓前臂背侧鼠标手紧绷。'],
+    enabled: true
+  },
+  {
+    data: ['手指肌腱五态滑', '双手竖起依次慢速切换五种姿态：五指伸直、远端弯成钩拳、掌指弯成直角平桌、指腹贴掌根成平拳、轻握全拳，循环 5 轮，顺滑腕管内九条屈指肌腱。'],
+    enabled: true
+  },
+  {
+    data: ['大鱼际拇指松解', '用对侧大拇指指腹深入按揉手掌大拇指根部饱满的大鱼际肌群，边画圈按压边缓慢活动大拇指 40 秒后换手，消除高频敲空格与滚轮带来的酸胀。'],
+    enabled: true
+  },
+  {
+    data: ['前臂伸肌静态拉', '右臂向前伸直、掌心朝下握松拳并轻柔屈腕，左手包住右手背温和向身体方向轻拉，保持手肘伸直不耸肩停留 25 秒后换手，预防网球肘前臂劳损。'],
+    enabled: true
+  },
+  {
+    data: ['前臂屈肌单侧拉', '左臂向前伸直、掌心朝上指尖朝下，右手轻握左手四指（避开单独掰大拇指）温和向后拉，感受小臂掌侧筋膜延展 25 秒后换边，给腕管温和减压。'],
+    enabled: true
+  },
+  {
+    data: ['旋前圆肌按压转', '左手拇指轻按右小臂内侧上三分之一肌肉丰厚处，右手缓慢做“掌心朝上—掌心朝下”翻转动作 10 次后换边，松解长期翻掌用键鼠锁死的前臂筋膜。'],
+    enabled: true
+  },
+  {
+    data: ['垂臂甩手减压', '站立双脚分开，双肩彻底松沉，双臂垂于体侧让手腕与十指完全卸力，温和轻快地抖动甩手 40 秒，利用离心微振驱散手指冰凉与僵硬淤滞感。'],
+    enabled: true
+  },
+  {
+    data: ['指蹼骨间肌放松', '用拇指和食指依次轻捏另一只手相邻手指之间的指蹼软组织（尤其是虎口合谷处），每处揉按 5 秒后十指交叉翻掌前推，舒展紧缩的手掌横弓。'],
+    enabled: true
+  },
+  {
+    data: ['拇指腕掌温和展', '手掌自然张开，另一手包住大拇指根部较粗的掌骨段（勿掰指尖小关节）温和向后外侧展开，保持 20 秒换手，针对性缓解“触控板拇指”腱鞘疲劳。'],
+    enabled: true
+  },
+  {
+    data: ['小鱼际尺侧揉按', '用对侧拇指沿手掌小指侧的小鱼际一路轻揉至手腕尺侧凹陷处，每侧按揉 30 秒，有效缓解长期小指外撇按压 Ctrl 与 Shift 快捷键引起的酸痛。'],
+    enabled: true
+  },
+  {
+    data: ['十指星形慢撑开', '双手在胸前轻合指尖成球状，吸气时五指如海星般缓慢向四周撑开到最大幅度停 3 秒，呼气收回轻握松拳，重复 8 次，平衡手指屈伸肌力失衡。'],
+    enabled: true
+  },
+  {
+    data: ['八字绕腕润关节', '双手十指轻柔相扣、小臂自然端平，以手腕为轴心缓慢顺畅地在空中画出横向“8”字，正反方向各转 8 圈，温和润滑八块腕骨间的微动关节面。'],
+    enabled: true
+  },
+  {
+    data: ['肱桡肌分段捏揉', '弯曲手肘找到小臂外侧隆起的长条肌肉（肱桡肌），用对侧拇指与四指从肘部向手腕方向分段轻捏松解 40 秒后换边，显著减轻打字久了的小臂酸沉。'],
+    enabled: true
+  },
+  {
+    data: ['桌面掌根微承重', '站立于桌前，双掌张开平铺桌面、指尖朝前，在完全无痛的前提下将身体重心极轻微前移 5 秒再退回，重复 6 次，温和唤醒腕关节周围本体感受器。'],
+    enabled: true
+  },
+  {
+    data: ['弓步髂腰肌拉伸', '站立前后迈开呈弓步，后脚跟微抬、双膝微屈，关键先收紧臀部使骨盆微后倾（切勿塌腰挺肚），重心温和前移感受后腿根前侧拉伸 30 秒，换边重复。'],
+    enabled: true
+  },
+  {
+    data: ['弓步举臂拉前线', '保持右腿在后的弓步髂腰肌拉伸姿势，将右臂向上举过头顶并向左侧轻微侧弯，深呼吸保持 20 秒后换左腿在后，整条贯通舒展久坐蜷缩的身体前侧链。'],
+    enabled: true
+  },
+  {
+    data: ['坐姿4字梨状肌', '坐稳固定椅面、左脚平踩地面，将右脚外踝搭在左膝上方呈“4”字，保持腰背挺直从髋关节折体微微前倾（勿弓背），保持 30 秒换腿，释放深层臀肌压迫。'],
+    enabled: true
+  },
+  {
+    data: ['腘绳肌铰链拉伸', '自然站立，右脚向前迈半步脚跟落地、勾起脚尖，左膝微弯，双手扶髋保持背部平直向后推臀微前倾（切勿踩带轮转椅或弓腰够脚趾），保持 25 秒换腿。'],
+    enabled: true
+  },
+  {
+    data: ['股四头肌站立拉', '单手扶稳办公桌保持平衡，右手抓住右脚踝拉向臀部，双膝尽量并拢、微收小腹与臀部避免腰椎前凸代偿，感受大腿前侧延展 25 秒，再换左腿练习。'],
+    enabled: true
+  },
+  {
+    data: ['扶桌提踵静脉泵', '双手轻扶桌沿双脚与髋同宽，缓慢踮起脚跟至最高点停顿 2 秒，再有控制地缓慢落回地面，连续做 18 次，强力挤压小腿“第二心脏”推动下肢静脉回流。'],
+    enabled: true
+  },
+  {
+    data: ['原地踏步促回流', '离开椅子原地自然站立，摆动双臂配合双脚交替抬膝、脚掌从脚尖到脚跟柔和滚动落地，轻快踏步 90 秒，快速驱散久坐导致的双腿发沉、麻木与水肿。'],
+    enabled: true
+  },
+  {
+    data: ['靠墙静蹲醒臀腿', '后背贴实墙面，双脚向前迈出约一脚半、与肩同宽，缓慢屈膝浅蹲 30 至 45 度（膝盖对准脚尖且不超脚尖），保持 25 秒起身，安全唤醒休眠臀腿肌群。'],
+    enabled: true
+  },
+  {
+    data: ['椅前悬停徒手蹲', '站在稳固椅子前方，双脚与肩同宽，吸气屈髋向后坐至臀部轻触椅面边缘即刻发力站起，膝盖全程朝向脚尖不内扣，慢做 10 次，打破久坐“死臀”无力。'],
+    enabled: true
+  },
+  {
+    data: ['骨盆前后倾解僵', '双脚与髋同宽站立、双膝微松，双手扶住骨盆两侧，缓慢做“微撅臀前倾—收腹卷尾骨后倾”的小幅摆动 12 次，温和润滑久坐锁死的腰骶关节与下背部。'],
+    enabled: true
+  },
+  {
+    data: ['扶墙腓肠肌拉伸', '面对墙壁双手扶墙，左脚在前屈膝、右腿在后完全伸直且全脚掌踩实地面、脚尖朝正前，身体微前倾感受右小腿肚上段拉伸 25 秒，随后换左腿在后。'],
+    enabled: true
+  },
+  {
+    data: ['深层比目鱼肌拉', '保持扶墙前后站姿、后脚掌依然完全踩实地面不抬跟，将后侧膝盖慢慢弯曲下沉重心，精准拉伸小腿深层比目鱼肌与跟腱 25 秒后换边，强化静脉泵弹性。'],
+    enabled: true
+  },
+  {
+    data: ['扶桌钟摆松髋', '单手扶稳桌沿侧身站立，支撑腿微屈稳住核心，另一条腿完全放松像钟摆一样轻柔前后摆动 12 次再换边，用温和无负重律动滋润干涩僵硬的髋关节囊。'],
+    enabled: true
+  },
+  {
+    data: ['侧弓步拉内收肌', '双脚分开约两倍肩宽站立、脚尖朝前，挺直腰背将臀部向后推并屈右膝移重心，左腿伸直全脚掌踩地，感受左大腿内侧温和延展 20 秒，再换左膝弯曲。'],
+    enabled: true
+  },
+  {
+    data: ['臀中肌侧抬激活', '扶稳桌沿保持躯干直立不歪斜，将右腿伸直向侧后方约 30 度缓慢抬起停 2 秒再放下，重复 10 次换左腿，激活臀中肌以改善跷二郎腿导致的骨盆倾斜。'],
+    enabled: true
+  },
+  {
+    data: ['站立托腰微后伸', '双脚分开与肩同宽，双手掌根托住后腰系皮带高度，保持膝盖伸直，温和将骨盆前推、上身微向后仰停 2 秒回正，做 6 次（切忌猛仰），给腰椎间盘减压。'],
+    enabled: true
+  },
+  {
+    data: ['交叉腿髂胫束拉', '右手扶桌，将右脚交叉迈到左脚后外侧踩稳，左臂举过头顶并将右髋轻轻向右外侧推出，感受大腿外侧髂胫束与侧腰延展 25 秒，回正后换左侧重复。'],
+    enabled: true
+  },
+  {
+    data: ['坐姿抱膝松臀大', '确认座椅稳固不滑移，坐直左脚踩稳地面，双手抱住右膝温和拉向左侧肩膀方向，保持脊柱拔长深呼吸 20 秒，换抱左膝拉向右肩，舒展紧绷臀大肌。'],
+    enabled: true
+  },
+  {
+    data: ['足弓抓地唤醒', '坐或站立，全脚掌贴地，尝试不蜷曲脚趾而把足底内侧足弓轻轻向上吸起 5 秒再放松，接着做十趾张开运动各 8 次，激活足底筋膜改善双脚冰凉。'],
+    enabled: true
+  },
+  {
+    data: ['勾脚尖练胫前肌', '手扶桌沿自然站稳，脚跟留地，双脚同时用力向上勾起脚尖并张开脚趾停 2 秒缓慢放下，重复 15 次，强化小腿前侧胫骨前肌，平衡小腿前后肌力。'],
+    enabled: true
+  },
+  {
+    data: ['站姿夹臀激活', '自然站直双脚踩稳，吸气准备，呼气时轻柔收紧两侧臀部肌肉并保持正常呼吸 5 秒，随后彻底松开，重复 8 次，重建久坐被抑制的臀肌神经募集通路。'],
+    enabled: true
+  },
+  {
+    data: ['叉腰骨盆侧移', '双脚与肩同宽站立、双膝微松，双手叉腰固定肩膀水平不动，仅将骨盆缓慢向左平移停 2 秒再向右平移停 2 秒，往返 8 次，温和松解两侧腰方肌。'],
+    enabled: true
+  },
+  {
+    data: ['离座接温水慢饮', '拿起水杯走到办公区最远的一台饮水机接满温水，站在窗边小口慢饮几口再走回工位；既强制打断久坐循环，又为呼吸道黏膜与眼表泪液补充水分。'],
+    enabled: true
+  },
+  {
+    data: ['窗边自然光沐浴', '离开座位走到光线柔和的窗边（切勿直视刺眼烈日），静立 3 分钟远眺天际或街景，让自然全光谱光线舒展瞳孔括约肌，并帮大脑校准日间清醒节律。'],
+    enabled: true
+  },
+  {
+    data: ['无手机走廊慢走', '把手机留在桌上，去走廊或茶水间通道悠闲慢走 3 分钟；切忌用“低头刷小屏”代替看电脑大屏，只有真正脱离近距视标，睫状肌与大脑才能真正休息。'],
+    enabled: true
+  },
+  {
+    data: ['五感着陆放松法', '站或坐稳做一次 5-4-3-2-1 感官扫描：找出眼前 5 样静物、触摸 4 种材质、倾听 3 种声音、分辨 2 种气味、感受口中 1 丝滋味，平复焦虑。'],
+    enabled: true
+  },
+  {
+    data: ['掌心温敷遮光', '洗净并搓热双手，双肘垫稳桌面防止驼背，双掌微拱如杯状轻扣在眉骨与颧骨上遮光 1 分钟（掌心悬空绝不压眼球），保持自然呼吸享受温暖无光静息。'],
+    enabled: true
+  },
+  {
+    data: ['远中近三级调焦', '站在窗前依次切换焦点：先看一臂处指尖 3 秒，再看室内三米处物体 5 秒，最后望向窗外六米外远景 10 秒，循环 5 轮，温和解除睫状肌调节痉挛。'],
+    enabled: true
+  },
+  {
+    data: ['慢眨眼温润泪膜', '做一组系统的干眼缓解练习：轻闭双眼默数 2 秒，极轻微抿一下上下眼睑挤压睑板腺脂质，再缓缓睁开休息 3 秒，连续 10 次，显著延长泪膜破裂时间。'],
+    enabled: true
+  },
+  {
+    data: ['闭目听觉扫描', '安坐椅中闭上双眼两分钟，把注意力从视觉完全切换到听觉：先搜寻窗外最远处的车流鸟鸣，再听房间里的风声，最后听自己的呼吸，让视觉皮层彻底待机。'],
+    enabled: true
+  },
+  {
+    data: ['工位视距三校准', '趁休息花两分钟校准工位：调显示器使上缘略低于平视 10 至 15 度、拉开一臂视距、将键鼠拉近身体使大臂自然下垂，从源头切断肩颈与双眼代偿。'],
+    enabled: true
+  },
+  {
+    data: ['桌面微整理降噪', '站起身花三分钟归置桌面散落纸张与线材，并用干净软布轻轻擦去显示器上的灰尘指印；消除屏幕漫反射眩光与余光杂乱，能明显降低下午的视觉疲劳。'],
+    enabled: true
+  },
+  {
+    data: ['长呼气激活迷走', '自然坐直双肩下沉，用鼻子安静吸气 4 秒，随后用嘴像吹蒲公英一样缓慢均匀呼气 6 至 8 秒，持续练习两分钟，借长呼气激活迷走神经降低压力心率。'],
+    enabled: true
+  },
+  {
+    data: ['打哈欠润眼松颌', '张大嘴巴做两三次深长的打哈欠动作（即使起初是模拟也很容易诱发真哈欠），既能松开紧绷的颞下颌关节与咽喉肌群，又能反射性分泌天然泪液润眼。'],
+    enabled: true
+  },
+  {
+    data: ['温水净手醒体感', '起身走到洗手间（不妨选稍远的那间），用温水认真洗净双手并轻拍手腕内侧，借水流触感刷新外周神经体验，顺便完成一次自然的步行微循环激活。'],
+    enabled: true
+  },
+  {
+    data: ['慢走两层楼梯', '若膝关节健康，不妨去楼梯间平稳慢爬一到两层楼梯（全脚掌踩实台阶、上身微前倾不锁死膝盖），短时温和提升心搏输出量，快速驱散午后犯困与脑雾。'],
+    enabled: true
+  },
+  {
+    data: ['绿植远近护眼', '走到室内绿植旁或望向窗外树冠，先细看近处叶片纹理 5 秒，再退后远眺整片绿意 15 秒；植物柔和的反射率能帮视网膜从电子蓝白强光中平缓恢复。'],
+    enabled: true
+  },
+  {
+    data: ['全身渐进紧松法', '站或坐稳，从双拳、小臂、双肩、面颊到大腿与小腿，依次用三成力气微收紧 3 秒再随呼气瞬间彻底松开，通过鲜明的紧松对比帮身体识别并卸掉暗劲。'],
+    enabled: true
+  },
+  {
+    data: ['起身当面沟通', '如果有两句话要和同层同事确认，不妨暂缓打字发消息，直接走过去当面简短沟通；短短几十步走动与真实眼神交流，能让僵硬的脊柱与情绪同时松绑。'],
+    enabled: true
+  },
+  {
+    data: ['环境光防反差', '环顾工位光线：若傍晚室内变暗请及时开灯避免“暗室亮屏”，若窗外强光直射屏幕请拉好百叶窗；柔和均衡的环境光能大幅减轻瞳孔频繁缩放的疲劳。'],
+    enabled: true
+  },
+  {
+    data: ['扶桌单脚微平衡', '站在桌旁手指虚扶桌面确保安全，平视前方六米远处，轻轻抬起一只脚离地两厘米保持 20 秒后换脚，用足踝微调唤醒本体感觉，把过载思绪拉回身体。'],
+    enabled: true
+  },
+  {
+    data: ['正念慢享小茶歇', '离开电脑桌，吃几颗原味坚果、一小块水果或泡一杯淡茶，专心感受果香、温度与咀嚼质地，不看任何屏幕，给高转数运转的前额叶留出几分钟纯粹留白。'],
     enabled: true
   }
 ]

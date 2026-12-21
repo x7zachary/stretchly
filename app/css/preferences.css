@@ -7,8 +7,8 @@ body > div > :last-child {
   border-radius: 4.5px 0 0 4px;
   box-shadow: var(--box-shadow);
   display: grid;
-  grid-gap: 16px;
-  grid-template: 56px/ minmax(57px, min-content) minmax(57px, min-content) minmax(57px, min-content) minmax(57px, min-content) auto;
+  grid-gap: 10px;
+  grid-template: 56px / repeat(6, minmax(50px, min-content)) auto;
   padding: 0 16px;
   position: fixed;
   width: calc(100% - 16px);
@@ -40,7 +40,7 @@ body > div > :last-child {
   text-decoration: none
 }
 
-.navigation > :nth-child(5) {
+.navigation > :last-child {
   justify-self: end;
 }
 
@@ -387,4 +387,113 @@ body[dir=rtl] .about > :nth-child(4) > div {
 
 .heart > :nth-child(2) > span {
   font-size: 36px;
+}
+
+.active-hours,
+.quotes {
+  display: grid;
+  font-size: 13px;
+  grid-gap: 14px 0;
+  grid-template: auto / 48px auto 48px;
+  letter-spacing: -0.08px;
+  padding-top: 82px;
+}
+
+.active-hours > div,
+.quotes > div {
+  grid-column: 2 / -2;
+}
+
+.section-subtitle {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.schedule-status-banner {
+  background: var(--select-bg);
+  border-radius: 4px;
+  box-shadow: var(--select-shadow);
+  font-size: 12px;
+  padding: 8px 12px;
+}
+
+.weekday-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.time-slot-row {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.time-slot-row label {
+  min-width: 68px;
+}
+
+.time-input,
+.quote-text-input,
+.quotes-textarea {
+  background: var(--select-bg);
+  border: 1px solid rgba(128, 128, 128, 0.32);
+  border-radius: 4px;
+  box-sizing: border-box;
+  color: var(--select-color);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 4px 8px;
+}
+
+.time-input:focus,
+.quote-text-input:focus,
+.quotes-textarea:focus {
+  border-color: #3B99FC;
+  outline: none;
+}
+
+.hint-text {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0.78;
+}
+
+.quotes-header-row {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.quotes-count {
+  font-size: 12px;
+  opacity: 0.78;
+}
+
+.quotes-add-row {
+  display: flex;
+  gap: 8px;
+}
+
+.quote-text-input {
+  flex: 1;
+}
+
+.quotes-textarea {
+  line-height: 1.6;
+  resize: vertical;
+  width: 100%;
+}
+
+.quotes-actions-row {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.quotes-toast {
+  color: #2E8B57;
+  font-size: 12px;
 }

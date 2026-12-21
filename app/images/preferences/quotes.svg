@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <title>Prefs / Toolbar Icon / Quotes</title>
+  <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <rect x="4" y="2" width="24" height="28" rx="3.5" fill="#979797"></rect>
+    <rect x="5.8" y="3.8" width="20.4" height="24.4" rx="2" fill="#FEFFD4"></rect>
+    <rect x="9" y="8.5" width="14" height="2.2" rx="1.1" fill="#478484"></rect>
+    <rect x="9" y="13.5" width="14" height="2.2" rx="1.1" fill="#979797"></rect>
+    <rect x="9" y="18.5" width="10" height="2.2" rx="1.1" fill="#979797"></rect>
+    <circle cx="22.5" cy="22.5" r="2.5" fill="#CC0000"></circle>
+  </g>
+</svg>

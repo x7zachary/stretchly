@@ -1,5 +1,6 @@
 import defaultLongBreakIdeas from './defaultLongBreakIdeas.js'
 import defaultMiniBreakIdeas from './defaultMiniBreakIdeas.js'
+import defaultQuotes from './defaultQuotes.js'
 import { insideFlatpak, insideWindowsStore, insideSnap, insideWindowsPortable } from './utils.js'
 
 export default {
@@ -42,7 +43,7 @@ export default {
   naturalBreaksCheckInterval: 2000,
   allScreens: true,
   useIdeasFromSettings: false,
-  language: 'en',
+  language: 'zh-CN',
   notifyNewVersion: true,
   isFirstRun: true,
   posLatitude: 0.0,
@@ -96,5 +97,16 @@ export default {
   breakHealthMode: false,
   openAtLogin: false,
   forceX11OnWayland: false,
-  _migratedOpenAtLogin: false
+  _migratedOpenAtLogin: false,
+  scheduleEnabled: true,
+  scheduleCheckInterval: 5000,
+  scheduleDays: [1, 2, 3, 4, 5],
+  scheduleSlot1Enabled: true,
+  scheduleSlot1Start: '09:00',
+  scheduleSlot1End: '12:00',
+  scheduleSlot2Enabled: true,
+  scheduleSlot2Start: '14:00',
+  scheduleSlot2End: '18:00',
+  showQuotes: true,
+  quotes: defaultQuotes
 }
