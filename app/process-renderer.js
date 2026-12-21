@@ -1,4 +1,4 @@
-import VersionChecker from './utils/versionChecker.js'
+import VersionChecker, { RELEASES_URL } from './utils/versionChecker.js'
 
 window.onload = async (e) => {
   window.stretchly.onPlaySound(async (file, volume) => {
@@ -61,6 +61,6 @@ window.onload = async (e) => {
       silent,
       icon: '../build/icon.ico'
     })
-    notification.onclick = () => window.electronApi.openExternal('https://hovancik.net/stretchly/downloads')
+    notification.onclick = () => window.electronApi.openExternal(RELEASES_URL)
   }
 }

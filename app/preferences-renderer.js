@@ -113,7 +113,7 @@ window.onload = async (e) => {
       versionCheckStarted = true
       const label = document.querySelector('.latest-version')
       versionChecker.latest()
-        .then(version => { label.textContent = version.replace('v', '') })
+        .then(version => { label.textContent = version ? version.replace('v', '') : 'N/A' })
         .catch(exception => {
           console.error(exception)
           label.textContent = 'N/A'

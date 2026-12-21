@@ -1,7 +1,7 @@
 import defaultLongBreakIdeas from './defaultLongBreakIdeas.js'
 import defaultMiniBreakIdeas from './defaultMiniBreakIdeas.js'
 import defaultQuotes from './defaultQuotes.js'
-import { insideFlatpak, insideWindowsStore, insideSnap, insideWindowsPortable } from './utils.js'
+import { insideFlatpak, insideWindowsStore, insideSnap } from './utils.js'
 
 export default {
   miniBreakDuration: 20000,
@@ -88,7 +88,7 @@ export default {
   startLastBreakAgainShortcut: '',
   showTrayMenuInStrictMode: false,
   customPreferencesMessage: '',
-  disableAppUpdateFeatures: insideFlatpak() || insideWindowsStore() || insideSnap() || insideWindowsPortable(),
+  disableAppUpdateFeatures: insideFlatpak() || insideWindowsStore() || insideSnap(),
   hidePreferencesFileLocation: false,
   hideStrictModePreferences: false,
   hideSyncPreferences: false,

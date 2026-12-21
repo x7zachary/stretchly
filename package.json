@@ -22,7 +22,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hovancik/stretchly.git"
+    "url": "git+https://github.com/x7zachary/stretchly.git"
   },
   "keywords": [
     "Stretchly",
@@ -33,9 +33,9 @@
   "author": "Zachary",
   "license": "BSD-2-Clause",
   "bugs": {
-    "url": "https://github.com/hovancik/stretchly/issues"
+    "url": "https://github.com/x7zachary/stretchly/issues"
   },
-  "homepage": "https://hovancik.net/stretchly",
+  "homepage": "https://github.com/x7zachary/stretchly",
   "build": {
     "allowMissingDependencies": false,
     "appId": "net.hovancik.stretchly",

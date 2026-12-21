@@ -34,10 +34,10 @@ import { pauseMenu } from './utils/pauseMenu.js'
 import defaultSettings from './utils/defaultSettings.js'
 import StatusMessages from './utils/statusMessages.js'
 import DisplayManager from './utils/displayManager.js'
+import { RELEASES_URL, UPDATE_REPO } from './utils/versionChecker.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
-const syncPreferencesUrl = new URL('https://my.stretchly.net/app/v2')
 
 let handlingUncaughtException = false
 process.on('uncaughtException', (err, _) => {
@@ -55,7 +55,7 @@ process.on('uncaughtException', (err, _) => {
   dialog.showMessageBox(dialogOpts).then(async (returnValue) => {
     if (returnValue.response === 0) {
       try {
-        await shell.openExternal('https://github.com/hovancik/stretchly/issues')
+        await shell.openExternal(`https://github.com/${UPDATE_REPO}/issues`)
       } catch (error) {
         log.error(error)
       }
@@ -88,7 +88,6 @@ let longBreakWins = null
 let preferencesWin = null
 let welcomeWin = null
 let advancedPreferencesWin = null
-let syncPreferencesWin = null
 let settings
 let pausedForSuspendOrLock = false
 let nextIdea = null
@@ -807,38 +806,6 @@ function createAdvancedPreferencesWindow () {
   })
   advancedPreferencesWin.once('closed', () => {
     advancedPreferencesWin = null
-  })
-}
-
-function createSyncPreferencesWindow () {
-  if (syncPreferencesWin) {
-    syncPreferencesWin.show()
-    return
-  }
-
-  syncPreferencesWin = new BrowserWindow({
-    show: false,
-    autoHideMenuBar: true,
-    width: 1000,
-    height: 700,
-    icon: windowIconPath(),
-    x: displayManager.getDisplayX(),
-    y: displayManager.getDisplayY(),
-    backgroundColor: 'whitesmoke',
-    webPreferences: {
-      preload: join(__dirname, './electron-bridge.mjs'),
-      sandbox: false
-    }
-  })
-  syncPreferencesWin.webContents.loadURL(syncPreferencesUrl.href)
-
-  syncPreferencesWin.once('closed', () => {
-    syncPreferencesWin = null
-  })
-
-  syncPreferencesWin.once('ready-to-show', () => {
-    syncPreferencesWin.center()
-    syncPreferencesWin.show()
   })
 }
 
@@ -1602,7 +1569,7 @@ function getTrayMenuTemplate () {
     trayMenu.push({
       label: i18next.t('main.downloadLatestVersion'),
       click: function () {
-        shell.openExternal('https://hovancik.net/stretchly/downloads')
+        shell.openExternal(RELEASES_URL)
       }
     }, {
       type: 'separator'
@@ -1732,12 +1699,6 @@ function getTrayMenuTemplate () {
     label: i18next.t('main.advancedPreferences'),
     click: function () {
       createAdvancedPreferencesWindow()
-    }
-  }, {
-    label: i18next.t('main.syncPreferences'),
-    visible: !settings.get('hideSyncPreferences'),
-    click: function () {
-      createSyncPreferencesWindow()
     }
   }, {
     type: 'separator'
@@ -1926,17 +1887,6 @@ ipcMain.on('open-preferences', function (event) {
 
 ipcMain.handle('current-settings', (event) => {
   return settings.store
-})
-
-ipcMain.handle('restore-remote-settings', (event, remoteSettings) => {
-  if (event.senderFrame !== syncPreferencesWin?.webContents.mainFrame ||
-      event.senderFrame?.origin !== syncPreferencesUrl.origin) {
-    log.error(`Stretchly: rejected preferences restore from origin ${event.senderFrame?.origin ?? 'unknown'}`)
-    throw new Error('Only the Stretchly Sync page can restore preferences')
-  }
-  log.info('Stretchly: restoring remote settings')
-  settings.store = remoteSettings
-  return initialize(false)
 })
 
 ipcMain.handle('i18next-translate', (event, key, options) => {
