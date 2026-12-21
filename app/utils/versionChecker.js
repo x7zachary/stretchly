@@ -1,5 +1,6 @@
 const UPDATE_REPO = 'x7zachary/stretchly'
-const RELEASES_URL = `https://github.com/${UPDATE_REPO}/releases/latest`
+const REPO_URL = `https://github.com/${UPDATE_REPO}`
+const RELEASES_URL = `${REPO_URL}/releases/latest`
 
 class VersionChecker {
   latest () {
@@ -18,4 +19,4 @@ class VersionChecker {
 }
 
 export default VersionChecker
-export { UPDATE_REPO, RELEASES_URL }
+export { UPDATE_REPO, REPO_URL, RELEASES_URL }

@@ -1,5 +1,6 @@
 import HtmlTranslate from './utils/htmlTranslate.js'
 import { setSameWidths } from './utils/sameWidths.js'
+import { REPO_URL } from './utils/versionChecker.js'
 import './platform.js'
 
 let eventsAttached = false
@@ -81,7 +82,7 @@ window.onload = async (event) => {
         window.settings.saveSetting('isFirstRun', false)
         switch (button.getAttribute('data-location')) {
           case 'tutorial':
-            window.electronApi.openExternal('https://hovancik.net/stretchly/about')
+            window.electronApi.openExternal(REPO_URL)
             break
           case 'preferences':
             window.stretchly.openPreferences()
