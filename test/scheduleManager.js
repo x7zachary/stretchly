@@ -21,15 +21,15 @@ describe('scheduleManager', function () {
       cwd: join(__dirname),
       name: 'test-settings-scheduleManager',
       defaults: Object.assign({}, defaultSettings, {
-        scheduleEnabled: true,
-        scheduleCheckInterval: 60000,
-        scheduleDays: [1, 2, 3, 4, 5],
-        scheduleSlot1Enabled: true,
-        scheduleSlot1Start: '09:00',
-        scheduleSlot1End: '12:00',
-        scheduleSlot2Enabled: true,
-        scheduleSlot2Start: '14:00',
-        scheduleSlot2End: '18:00',
+        disabledScheduleEnabled: true,
+        disabledScheduleCheckInterval: 60000,
+        disabledScheduleDays: [1, 2, 3, 4, 5],
+        disabledSlot1Enabled: true,
+        disabledSlot1Start: '12:00',
+        disabledSlot1End: '14:00',
+        disabledSlot2Enabled: true,
+        disabledSlot2Start: '22:00',
+        disabledSlot2End: '08:00',
         naturalBreaks: false,
         monitorDnd: false
       })
@@ -52,85 +52,119 @@ describe('scheduleManager', function () {
     }
   })
 
-  it('treats all times as active when scheduleEnabled is false', () => {
-    settings.set('scheduleEnabled', false)
+  it('never pauses when disabledScheduleEnabled is false', () => {
+    settings.set('disabledScheduleEnabled', false)
     manager = new ScheduleManager(settings)
-    const sundayNight = DateTime.local(2026, 12, 20, 23, 0, 0) // Sunday
-    expect(manager.isInActiveWindow(sundayNight)).toBe(true)
-    expect(manager.isOutsideSchedule).toBe(false)
+    const mondayNoon = DateTime.local(2026, 12, 21, 12, 30, 0)
+    expect(manager.isInDisabledWindow(mondayNoon)).toBe(false)
+    expect(manager.isSchedulePaused).toBe(false)
   })
 
-  it('handles single active slot with half-open [start, end) boundaries', () => {
-    settings.set('scheduleSlot2Enabled', false)
+  it('handles single disabled slot with half-open [start, end) boundaries', () => {
+    settings.set('disabledSlot2Enabled', false)
     manager = new ScheduleManager(settings)
     // 2026-12-21 is Monday (weekday === 1)
-    expect(manager.isInActiveWindow(DateTime.local(2026, 12, 21, 8, 59, 0))).toBe(false)
-    expect(manager.isInActiveWindow(DateTime.local(2026, 12, 21, 9, 0, 0))).toBe(true)
-    expect(manager.isInActiveWindow(DateTime.local(2026, 12, 21, 11, 59, 59))).toBe(true)
-    expect(manager.isInActiveWindow(DateTime.local(2026, 12, 21, 12, 0, 0))).toBe(false)
-    expect(manager.isInActiveWindow(DateTime.local(2026, 12, 21, 15, 0, 0))).toBe(false)
+    expect(manager.isInDisabledWindow(DateTime.local(2026, 12, 21, 11, 59, 0))).toBe(false)
+    expect(manager.isInDisabledWindow(DateTime.local(2026, 12, 21, 12, 0, 0))).toBe(true)
+    expect(manager.isInDisabledWindow(DateTime.local(2026, 12, 21, 13, 59, 59))).toBe(true)
+    expect(manager.isInDisabledWindow(DateTime.local(2026, 12, 21, 14, 0, 0))).toBe(false)
+    expect(manager.isInDisabledWindow(DateTime.local(2026, 12, 21, 23, 0, 0))).toBe(false)
   })
 
-  it('handles dual active slots and weekday filtering', () => {
+  it('handles dual disabled slots and weekday filtering', () => {
     manager = new ScheduleManager(settings)
     // Monday
-    expect(manager.isInActiveWindow(DateTime.local(2026, 12, 21, 10, 30, 0))).toBe(true)
-    expect(manager.isInActiveWindow(DateTime.local(2026, 12, 21, 12, 30, 0))).toBe(false)
-    expect(manager.isInActiveWindow(DateTime.local(2026, 12, 21, 14, 0, 0))).toBe(true)
-    expect(manager.isInActiveWindow(DateTime.local(2026, 12, 21, 18, 0, 0))).toBe(false)
-    // Saturday (2026-12-26, weekday === 6)
-    expect(manager.isInActiveWindow(DateTime.local(2026, 12, 26, 10, 30, 0))).toBe(false)
+    expect(manager.isInDisabledWindow(DateTime.local(2026, 12, 21, 10, 30, 0))).toBe(false)
+    expect(manager.isInDisabledWindow(DateTime.local(2026, 12, 21, 12, 30, 0))).toBe(true)
+    expect(manager.isInDisabledWindow(DateTime.local(2026, 12, 21, 23, 0, 0))).toBe(true)
+    // Saturday (2026-12-26, weekday === 6) not in disabledScheduleDays
+    expect(manager.isInDisabledWindow(DateTime.local(2026, 12, 26, 12, 30, 0))).toBe(false)
   })
 
-  it('supports overnight slots crossing midnight cleanly', () => {
-    settings.set('scheduleDays', [5]) // Friday only
-    settings.set('scheduleSlot1Enabled', true)
-    settings.set('scheduleSlot1Start', '22:00')
-    settings.set('scheduleSlot1End', '02:00')
-    settings.set('scheduleSlot2Enabled', false)
+  it('supports overnight disabled slots crossing midnight cleanly', () => {
+    settings.set('disabledScheduleDays', [5]) // Friday only
+    settings.set('disabledSlot1Enabled', true)
+    settings.set('disabledSlot1Start', '22:00')
+    settings.set('disabledSlot1End', '02:00')
+    settings.set('disabledSlot2Enabled', false)
     manager = new ScheduleManager(settings)
 
-    // Friday 2026-12-25 23:00 -> active
-    expect(manager.isInActiveWindow(DateTime.local(2026, 12, 25, 23, 0, 0))).toBe(true)
-    // Saturday 2026-12-26 01:30 -> active (carryover from Friday night)
-    expect(manager.isInActiveWindow(DateTime.local(2026, 12, 26, 1, 30, 0))).toBe(true)
-    // Saturday 2026-12-26 02:00 -> inactive
-    expect(manager.isInActiveWindow(DateTime.local(2026, 12, 26, 2, 0, 0))).toBe(false)
-    // Saturday 2026-12-26 23:00 -> inactive (Saturday not in scheduleDays)
-    expect(manager.isInActiveWindow(DateTime.local(2026, 12, 26, 23, 0, 0))).toBe(false)
+    // Friday 2026-12-25 21:59 -> active
+    expect(manager.isInDisabledWindow(DateTime.local(2026, 12, 25, 21, 59, 0))).toBe(false)
+    // Friday 2026-12-25 23:00 -> disabled
+    expect(manager.isInDisabledWindow(DateTime.local(2026, 12, 25, 23, 0, 0))).toBe(true)
+    // Saturday 2026-12-26 01:30 -> disabled (carryover from Friday night)
+    expect(manager.isInDisabledWindow(DateTime.local(2026, 12, 26, 1, 30, 0))).toBe(true)
+    // Saturday 2026-12-26 02:00 -> active
+    expect(manager.isInDisabledWindow(DateTime.local(2026, 12, 26, 2, 0, 0))).toBe(false)
+    // Saturday 2026-12-26 23:00 -> active (Saturday not in disabledScheduleDays)
+    expect(manager.isInDisabledWindow(DateTime.local(2026, 12, 26, 23, 0, 0))).toBe(false)
   })
 
-  it('treats empty days, disabled slots, or start === end as inactive safely', () => {
-    settings.set('scheduleSlot1Start', '09:00')
-    settings.set('scheduleSlot1End', '09:00')
-    settings.set('scheduleSlot2Enabled', false)
+  it('treats empty days, disabled slots, or start === end as active safely', () => {
+    settings.set('disabledSlot1Start', '12:00')
+    settings.set('disabledSlot1End', '12:00')
+    settings.set('disabledSlot2Enabled', false)
     manager = new ScheduleManager(settings)
-    expect(manager.isInActiveWindow(DateTime.local(2026, 12, 21, 9, 0, 0))).toBe(false)
-    expect(manager.getNextActiveInfo(DateTime.local(2026, 12, 21, 9, 0, 0))).toBeNull()
+    expect(manager.isInDisabledWindow(DateTime.local(2026, 12, 21, 12, 0, 0))).toBe(false)
+    expect(manager.isSchedulePaused).toBe(false)
+    expect(manager.getNextActiveInfo(DateTime.local(2026, 12, 21, 12, 0, 0))).toBeNull()
+
+    settings.set('disabledScheduleDays', [])
+    settings.set('disabledSlot1Start', '12:00')
+    settings.set('disabledSlot1End', '14:00')
+    manager.reinitialize(settings)
+    expect(manager.isInDisabledWindow(DateTime.local(2026, 12, 21, 12, 30, 0))).toBe(false)
+    expect(manager.isSchedulePaused).toBe(false)
+    expect(manager.getNextActiveInfo(DateTime.local(2026, 12, 21, 12, 30, 0))).toBeNull()
   })
 
-  it('calculates next active window info across same day, tomorrow, and weekend', () => {
+  it('calculates next active window info across active, same-day, overnight, carryover, overlapping, and 24/7 disabled', () => {
     manager = new ScheduleManager(settings)
-    // Monday 12:30 -> today 14:00 (dayOffset: 0, time: '14:00')
-    const noonInfo = manager.getNextActiveInfo(DateTime.local(2026, 12, 21, 12, 30, 0))
-    expect(noonInfo).toEqual({ dayOffset: 0, weekday: 1, time: '14:00' })
 
-    // Monday 19:00 -> tomorrow 09:00 (dayOffset: 1, weekday: 2, time: '09:00')
-    const eveningInfo = manager.getNextActiveInfo(DateTime.local(2026, 12, 21, 19, 0, 0))
-    expect(eveningInfo).toEqual({ dayOffset: 1, weekday: 2, time: '09:00' })
+    // Active time (Mon 10:00) -> null
+    expect(manager.getNextActiveInfo(DateTime.local(2026, 12, 21, 10, 0, 0))).toBeNull()
 
-    // Friday 19:00 -> Monday 09:00 (dayOffset: 3, weekday: 1, time: '09:00')
-    const fridayInfo = manager.getNextActiveInfo(DateTime.local(2026, 12, 25, 19, 0, 0))
-    expect(fridayInfo).toEqual({ dayOffset: 3, weekday: 1, time: '09:00' })
+    // Same-day disabled slot (Mon 12:30 with 12:00-14:00) -> { dayOffset: 0, weekday: 1, time: '14:00' }
+    expect(manager.getNextActiveInfo(DateTime.local(2026, 12, 21, 12, 30, 0))).toEqual({ dayOffset: 0, weekday: 1, time: '14:00' })
+
+    // Overnight disabled slot (Mon 23:00 with 22:00-08:00) -> { dayOffset: 1, weekday: 2, time: '08:00' }
+    expect(manager.getNextActiveInfo(DateTime.local(2026, 12, 21, 23, 0, 0))).toEqual({ dayOffset: 1, weekday: 2, time: '08:00' })
+
+    // Overnight carryover morning (Sat 01:30 with Fri-only 22:00-08:00) -> { dayOffset: 0, weekday: 6, time: '08:00' }
+    settings.set('disabledScheduleDays', [5])
+    settings.set('disabledSlot1Enabled', false)
+    manager.reinitialize(settings)
+    expect(manager.getNextActiveInfo(DateTime.local(2026, 12, 26, 1, 30, 0))).toEqual({ dayOffset: 0, weekday: 6, time: '08:00' })
+
+    // Overlapping/adjacent disabled slots (12:00-14:00 + 13:30-16:00 at Mon 12:30) -> skips 14:00 and returns 16:00
+    settings.set('disabledScheduleDays', [1, 2, 3, 4, 5])
+    settings.set('disabledSlot1Enabled', true)
+    settings.set('disabledSlot1Start', '12:00')
+    settings.set('disabledSlot1End', '14:00')
+    settings.set('disabledSlot2Enabled', true)
+    settings.set('disabledSlot2Start', '13:30')
+    settings.set('disabledSlot2End', '16:00')
+    manager.reinitialize(settings)
+    expect(manager.getNextActiveInfo(DateTime.local(2026, 12, 21, 12, 30, 0))).toEqual({ dayOffset: 0, weekday: 1, time: '16:00' })
+
+    // Continuous 24/7 disabled (00:00-12:00 + 12:00-00:00 on all 7 days) -> null without hanging
+    settings.set('disabledScheduleDays', [1, 2, 3, 4, 5, 6, 7])
+    settings.set('disabledSlot1Start', '00:00')
+    settings.set('disabledSlot1End', '12:00')
+    settings.set('disabledSlot2Start', '12:00')
+    settings.set('disabledSlot2End', '00:00')
+    manager.reinitialize(settings)
+    expect(manager.getNextActiveInfo(DateTime.local(2026, 12, 21, 12, 30, 0))).toBeNull()
   })
 
-  it('supports temporary override in inactive hours and auto-clears override upon entering real active window', () => {
-    const inactiveDt = DateTime.local(2026, 12, 21, 13, 0, 0)
+  it('supports temporary override in disabled hours and auto-clears override upon entering real active window', () => {
+    const disabledDt = DateTime.local(2026, 12, 21, 12, 30, 0)
     const activeDt = DateTime.local(2026, 12, 21, 14, 5, 0)
-    let nowDt = inactiveDt
+    let nowDt = disabledDt
     manager = new ScheduleManager(settings, () => nowDt)
 
-    expect(manager.isOutsideSchedule).toBe(true)
+    expect(manager.isSchedulePaused).toBe(true)
     let activeEvents = 0
     let inactiveEvents = 0
     manager.on('scheduleActiveStarted', () => { activeEvents += 1 })
@@ -138,24 +172,24 @@ describe('scheduleManager', function () {
 
     manager.setTempOverride(true)
     expect(manager.tempOverride).toBe(true)
-    expect(manager.isOutsideSchedule).toBe(false)
+    expect(manager.isSchedulePaused).toBe(false)
     expect(activeEvents).toBe(1)
 
     // Clock enters real active window -> tempOverride auto-resets to false without spurious inactive event
     nowDt = activeDt
     manager.checkNow()
     expect(manager.tempOverride).toBe(false)
-    expect(manager.isOutsideSchedule).toBe(false)
+    expect(manager.isSchedulePaused).toBe(false)
     expect(inactiveEvents).toBe(0)
 
-    // Clock leaves real active window -> pauses normally because tempOverride was cleared
-    nowDt = DateTime.local(2026, 12, 21, 18, 1, 0)
+    // Clock enters next disabled slot -> pauses normally because tempOverride was cleared
+    nowDt = DateTime.local(2026, 12, 21, 22, 5, 0)
     manager.checkNow()
-    expect(manager.isOutsideSchedule).toBe(true)
+    expect(manager.isSchedulePaused).toBe(true)
     expect(inactiveEvents).toBe(1)
   })
 
-  it('integrates with BreaksPlanner: lets open break finish on inactive boundary, and resets full interval on active start', () => {
+  it('integrates with BreaksPlanner: lets open break finish on disabled boundary, and resets full interval on active start', () => {
     // Start active at 11:55
     let nowDt = DateTime.local(2026, 12, 21, 11, 55, 0)
     planner = new BreaksPlanner(settings, () => nowDt)
@@ -166,31 +200,31 @@ describe('scheduleManager', function () {
     planner.emit('miniBreakStarted', false)
     expect(planner.scheduler.reference).toBe('finishMiniBreak')
 
-    // Cross into 12:01 (inactive) while break window is open -> must NOT cancel finishMiniBreak!
+    // Cross into 12:01 (disabled) while break window is open -> must NOT cancel finishMiniBreak!
     nowDt = DateTime.local(2026, 12, 21, 12, 1, 0)
     planner.scheduleManager.checkNow()
-    expect(planner.scheduleManager.isOutsideSchedule).toBe(true)
+    expect(planner.scheduleManager.isSchedulePaused).toBe(true)
     expect(planner.scheduler.reference).toBe('finishMiniBreak')
 
     // Once that open break finishes and main calls nextBreak(), planner stays cleared in standby
     planner.nextBreak()
     expect(planner.scheduler.reference).toBeNull()
 
-    // Now cross into 14:00 (active) -> must reset to a FULL interval (not immediate popup!)
+    // Now leave disabled slot at 14:00 (active) -> must reset to a FULL interval (not immediate popup!)
     nowDt = DateTime.local(2026, 12, 21, 14, 0, 0)
     planner.scheduleManager.checkNow()
-    expect(planner.scheduleManager.isOutsideSchedule).toBe(false)
+    expect(planner.scheduleManager.isSchedulePaused).toBe(false)
     expect(planner.scheduler.reference).toBe('startMiniBreakNotification')
     expect(planner.timeToNextBreak).toBeGreaterThan(settings.get('miniBreakInterval') - 5000)
   })
 
-  it('clears scheduler instead of scheduling postponed break when postponing after crossing into inactive hours', () => {
+  it('clears scheduler instead of scheduling postponed break when postponing after crossing into disabled hours', () => {
     let nowDt = DateTime.local(2026, 12, 21, 11, 59, 0)
     planner = new BreaksPlanner(settings, () => nowDt)
     planner.nextBreak()
     planner.emit('miniBreakStarted', false)
 
-    // Cross into 12:00 inactive hours while break is open, then user clicks Postpone
+    // Cross into 12:00:30 disabled hours while break is open, then user clicks Postpone
     nowDt = DateTime.local(2026, 12, 21, 12, 0, 30)
     planner.scheduleManager.checkNow()
     planner.postponeCurrentBreak()
@@ -198,8 +232,8 @@ describe('scheduleManager', function () {
     expect(planner.scheduler.reference).toBeNull()
   })
 
-  it('calls nextBreak only once when resuming during active hours after being paused in inactive hours', () => {
-    let nowDt = DateTime.local(2026, 12, 21, 13, 0, 0) // inactive
+  it('calls nextBreak only once when resuming during active hours after being paused in disabled hours', () => {
+    let nowDt = DateTime.local(2026, 12, 21, 12, 30, 0) // disabled
     planner = new BreaksPlanner(settings, () => nowDt)
     planner.nextBreak()
     planner.pause(1)
@@ -212,7 +246,7 @@ describe('scheduleManager', function () {
   })
 
   it('does not reset scheduler on scheduleActiveStarted when user is currently idle (naturalBreaks cleared)', () => {
-    let nowDt = DateTime.local(2026, 12, 21, 13, 55, 0) // inactive
+    let nowDt = DateTime.local(2026, 12, 21, 13, 55, 0) // disabled
     planner = new BreaksPlanner(settings, () => nowDt)
     planner.nextBreak()
     expect(planner.scheduler.reference).toBeNull()
@@ -222,7 +256,7 @@ describe('scheduleManager', function () {
     nowDt = DateTime.local(2026, 12, 21, 14, 0, 0) // active
     planner.scheduleManager.checkNow()
 
-    expect(planner.scheduleManager.isOutsideSchedule).toBe(false)
+    expect(planner.scheduleManager.isSchedulePaused).toBe(false)
     expect(planner.scheduler.reference).toBeNull()
   })
 })

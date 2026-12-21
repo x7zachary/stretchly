@@ -431,7 +431,7 @@ body[dir=rtl] .about > :nth-child(4) > div {
 }
 
 .time-slot-row label {
-  min-width: 68px;
+  min-width: 96px;
 }
 
 .time-input {

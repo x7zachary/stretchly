@@ -25,35 +25,35 @@ class ScheduleManager extends EventEmitter {
     this.nowProvider = nowProvider
     this.timer = null
     this.tempOverride = false
-    this.isOutsideSchedule = false
+    this.isSchedulePaused = false
     this._loadConfig(settings)
 
     if (this.scheduleEnabled) {
-      this.isOutsideSchedule = !this.isInActiveWindow(this.nowProvider())
+      this.isSchedulePaused = this.isInDisabledWindow(this.nowProvider())
       this.start()
     }
   }
 
   _loadConfig (settings) {
     this.settings = settings
-    this.scheduleEnabled = Boolean(settings.get('scheduleEnabled'))
-    this.checkInterval = settings.get('scheduleCheckInterval') || 5000
-    const rawDays = settings.get('scheduleDays')
+    this.scheduleEnabled = Boolean(settings.get('disabledScheduleEnabled'))
+    this.checkInterval = settings.get('disabledScheduleCheckInterval') || 5000
+    const rawDays = settings.get('disabledScheduleDays')
     this.scheduleDays = Array.isArray(rawDays)
       ? rawDays.map(Number).filter(d => d >= 1 && d <= 7)
-      : [1, 2, 3, 4, 5]
+      : [1, 2, 3, 4, 5, 6, 7]
 
     this.slots = []
-    if (settings.get('scheduleSlot1Enabled')) {
-      const start = parseTimeToMinutes(settings.get('scheduleSlot1Start'))
-      const end = parseTimeToMinutes(settings.get('scheduleSlot1End'))
+    if (settings.get('disabledSlot1Enabled')) {
+      const start = parseTimeToMinutes(settings.get('disabledSlot1Start'))
+      const end = parseTimeToMinutes(settings.get('disabledSlot1End'))
       if (start !== null && end !== null && start !== end) {
         this.slots.push({ start, end })
       }
     }
-    if (settings.get('scheduleSlot2Enabled')) {
-      const start = parseTimeToMinutes(settings.get('scheduleSlot2Start'))
-      const end = parseTimeToMinutes(settings.get('scheduleSlot2End'))
+    if (settings.get('disabledSlot2Enabled')) {
+      const start = parseTimeToMinutes(settings.get('disabledSlot2Start'))
+      const end = parseTimeToMinutes(settings.get('disabledSlot2End'))
       if (start !== null && end !== null && start !== end) {
         this.slots.push({ start, end })
       }
@@ -61,27 +61,27 @@ class ScheduleManager extends EventEmitter {
   }
 
   reinitialize (settings, { emitEvents = true, startTimer = true } = {}) {
-    const wasOutside = this.isOutsideSchedule
+    const wasPaused = this.isSchedulePaused
     this.stop()
     this._loadConfig(settings)
     if (!this.scheduleEnabled) {
       this.tempOverride = false
-      this.isOutsideSchedule = false
+      this.isSchedulePaused = false
     } else {
-      const inRealWindow = this.isInActiveWindow(this.nowProvider())
-      if (inRealWindow) {
+      const inDisabledWindow = this.isInDisabledWindow(this.nowProvider())
+      if (!inDisabledWindow) {
         this.tempOverride = false
       }
-      this.isOutsideSchedule = !(inRealWindow || this.tempOverride)
+      this.isSchedulePaused = inDisabledWindow && !this.tempOverride
       if (startTimer) {
         this.start()
       }
     }
 
     if (emitEvents) {
-      if (!wasOutside && this.isOutsideSchedule) {
+      if (!wasPaused && this.isSchedulePaused) {
         this.emit('scheduleInactiveStarted')
-      } else if (wasOutside && !this.isOutsideSchedule) {
+      } else if (wasPaused && !this.isSchedulePaused) {
         this.emit('scheduleActiveStarted')
       }
     }
@@ -92,18 +92,18 @@ class ScheduleManager extends EventEmitter {
     this.timer = setInterval(() => {
       this.checkNow()
     }, this.checkInterval)
-    log.info('Stretchly: starting active schedule monitoring')
+    log.info('Stretchly: starting disabled schedule monitoring')
   }
 
   stop () {
     if (!this.timer) return
     clearInterval(this.timer)
     this.timer = null
-    log.info('Stretchly: stopping active schedule monitoring')
+    log.info('Stretchly: stopping disabled schedule monitoring')
   }
 
-  isInActiveWindow (dt = this.nowProvider()) {
-    if (!this.scheduleEnabled) return true
+  isInDisabledWindow (dt = this.nowProvider()) {
+    if (!this.scheduleEnabled) return false
     if (this.scheduleDays.length === 0 || this.slots.length === 0) return false
 
     const currentMinutes = dt.hour * 60 + dt.minute
@@ -130,22 +130,42 @@ class ScheduleManager extends EventEmitter {
   }
 
   getNextActiveInfo (dt = this.nowProvider()) {
-    if (!this.scheduleEnabled || this.scheduleDays.length === 0 || this.slots.length === 0) {
+    if (!this.scheduleEnabled || !this.isInDisabledWindow(dt)) {
       return null
     }
-    const sortedStarts = [...new Set(this.slots.map(s => s.start))].sort((a, b) => a - b)
-    const currentMinutes = dt.hour * 60 + dt.minute
+    const baseDay = dt.startOf('day')
+    const nowMinuteMs = dt.set({ second: 0, millisecond: 0 }).toMillis()
+    const candidateMap = new Map()
 
-    for (let dayOffset = 0; dayOffset <= 7; dayOffset++) {
-      const targetDay = dt.plus({ days: dayOffset })
+    for (let dayOffset = -1; dayOffset <= 7; dayOffset++) {
+      const targetDay = baseDay.plus({ days: dayOffset })
       if (!this.scheduleDays.includes(targetDay.weekday)) continue
 
-      for (const startMin of sortedStarts) {
-        if (dayOffset === 0 && startMin <= currentMinutes) continue
+      for (const slot of this.slots) {
+        let candidate = null
+        if (slot.start < slot.end && dayOffset >= 0) {
+          candidate = targetDay.plus({ minutes: slot.end })
+        } else if (slot.start > slot.end) {
+          candidate = targetDay.plus({ days: 1, minutes: slot.end })
+        }
+        if (!candidate) continue
+        const ms = candidate.toMillis()
+        if (ms > nowMinuteMs && !candidateMap.has(ms)) {
+          candidateMap.set(ms, candidate)
+        }
+      }
+    }
+
+    const candidates = [...candidateMap.entries()]
+      .sort((a, b) => a[0] - b[0])
+      .map(([, candidate]) => candidate)
+
+    for (const candidate of candidates) {
+      if (!this.isInDisabledWindow(candidate)) {
         return {
-          dayOffset,
-          weekday: targetDay.weekday,
-          time: formatMinutesToTime(startMin)
+          dayOffset: Math.round(candidate.startOf('day').diff(baseDay, 'days').days),
+          weekday: candidate.weekday,
+          time: formatMinutesToTime(candidate.hour * 60 + candidate.minute)
         }
       }
     }
@@ -154,41 +174,41 @@ class ScheduleManager extends EventEmitter {
 
   setTempOverride (enabled) {
     if (!this.scheduleEnabled) return
-    const wasOutside = this.isOutsideSchedule
+    const wasPaused = this.isSchedulePaused
     this.tempOverride = Boolean(enabled)
-    const inRealWindow = this.isInActiveWindow(this.nowProvider())
-    if (inRealWindow) {
+    const inDisabledWindow = this.isInDisabledWindow(this.nowProvider())
+    if (!inDisabledWindow) {
       this.tempOverride = false
     }
-    this.isOutsideSchedule = !(inRealWindow || this.tempOverride)
+    this.isSchedulePaused = inDisabledWindow && !this.tempOverride
 
-    if (wasOutside && !this.isOutsideSchedule) {
+    if (wasPaused && !this.isSchedulePaused) {
       this.emit('scheduleActiveStarted')
-    } else if (!wasOutside && this.isOutsideSchedule) {
+    } else if (!wasPaused && this.isSchedulePaused) {
       this.emit('scheduleInactiveStarted')
     }
   }
 
   checkNow () {
     if (!this.scheduleEnabled) {
-      if (this.isOutsideSchedule) {
-        this.isOutsideSchedule = false
+      if (this.isSchedulePaused) {
+        this.isSchedulePaused = false
         this.emit('scheduleActiveStarted')
       }
       return
     }
 
-    const inRealWindow = this.isInActiveWindow(this.nowProvider())
-    if (inRealWindow && this.tempOverride) {
+    const inDisabledWindow = this.isInDisabledWindow(this.nowProvider())
+    if (!inDisabledWindow && this.tempOverride) {
       this.tempOverride = false
     }
 
-    const shouldBeOutside = !(inRealWindow || this.tempOverride)
-    if (!this.isOutsideSchedule && shouldBeOutside) {
-      this.isOutsideSchedule = true
+    const shouldBePaused = inDisabledWindow && !this.tempOverride
+    if (!this.isSchedulePaused && shouldBePaused) {
+      this.isSchedulePaused = true
       this.emit('scheduleInactiveStarted')
-    } else if (this.isOutsideSchedule && !shouldBeOutside) {
-      this.isOutsideSchedule = false
+    } else if (this.isSchedulePaused && !shouldBePaused) {
+      this.isSchedulePaused = false
       this.emit('scheduleActiveStarted')
     }
   }

@@ -139,14 +139,14 @@ window.onload = async (e) => {
         checkbox.onchange = async (event) => {
           await window.settings.saveSetting(checkbox.value,
             isNegative ? !checkbox.checked : checkbox.checked)
-          if (checkbox.value.startsWith('schedule')) {
+          if (checkbox.value.startsWith('disabledSchedule') || checkbox.value.startsWith('disabledSlot')) {
             await refreshScheduleStatus()
           }
         }
       }
     })
 
-    const activeDays = Array.isArray(settings.scheduleDays) ? settings.scheduleDays.map(Number) : [1, 2, 3, 4, 5]
+    const activeDays = Array.isArray(settings.disabledScheduleDays) ? settings.disabledScheduleDays.map(Number) : [1, 2, 3, 4, 5, 6, 7]
     document.querySelectorAll('input[data-schedule-day]').forEach(dayCheckbox => {
       const dayNum = Number(dayCheckbox.dataset.scheduleDay)
       dayCheckbox.checked = activeDays.includes(dayNum)
@@ -155,13 +155,13 @@ window.onload = async (e) => {
           const selectedDays = Array.from(document.querySelectorAll('input[data-schedule-day]:checked'))
             .map(el => Number(el.dataset.scheduleDay))
             .sort((a, b) => a - b)
-          await window.settings.saveSetting('scheduleDays', selectedDays)
+          await window.settings.saveSetting('disabledScheduleDays', selectedDays)
           await refreshScheduleStatus()
         }
       }
     })
 
-    ;['scheduleSlot1Start', 'scheduleSlot1End', 'scheduleSlot2Start', 'scheduleSlot2End'].forEach(timeId => {
+    ;['disabledSlot1Start', 'disabledSlot1End', 'disabledSlot2Start', 'disabledSlot2End'].forEach(timeId => {
       const timeEl = document.querySelector(`#${timeId}`)
       if (timeEl) {
         timeEl.value = settings[timeId] || '09:00'
@@ -312,7 +312,7 @@ window.onload = async (e) => {
     const info = await window.stretchly.getScheduleStatus()
     if (!info.scheduleEnabled) {
       banner.textContent = await window.i18next.t('preferences.activeHours.statusDisabled')
-    } else if (info.isOutsideSchedule) {
+    } else if (info.isSchedulePaused) {
       banner.textContent = info.statusText || await window.i18next.t('preferences.activeHours.statusInactive')
     } else if (info.tempOverride) {
       banner.textContent = await window.i18next.t('preferences.activeHours.statusOverride')

@@ -629,7 +629,7 @@ function onSuspendOrLock () {
     if (breakPlanner.isPaused || breakPlanner.dndManager.isOnDnd ||
       breakPlanner.naturalBreaksManager.isSchedulerCleared ||
       breakPlanner.appExclusionsManager.isSchedulerCleared ||
-      breakPlanner.scheduleManager.isOutsideSchedule) {
+      breakPlanner.scheduleManager.isSchedulePaused) {
       log.info('Stretchly: not pausing for suspendOrLock because paused already')
     } else {
       pausedForSuspendOrLock = true
@@ -699,7 +699,7 @@ function trayIconPath () {
       breakPlanner.dndManager.isOnDnd ||
       breakPlanner.naturalBreaksManager.isSchedulerCleared ||
       breakPlanner.appExclusionsManager.isSchedulerCleared ||
-      breakPlanner.scheduleManager.isOutsideSchedule,
+      breakPlanner.scheduleManager.isSchedulePaused,
     monochrome: settings.get('useMonochromeTrayIcon'),
     inverted: useDarkColors,
     darkMode: useDarkColors,
@@ -1404,7 +1404,7 @@ function startLastBreakAgain () {
     return
   }
   if (breakPlanner.isPaused || breakPlanner.dndManager.isOnDnd ||
-      breakPlanner.appExclusionsManager.isSchedulerCleared || breakPlanner.scheduleManager.isOutsideSchedule) {
+      breakPlanner.appExclusionsManager.isSchedulerCleared || breakPlanner.scheduleManager.isSchedulePaused) {
     log.info('Stretchly: not starting last break again, breaks are paused')
     return
   }
@@ -1632,7 +1632,7 @@ function getTrayMenuTemplate () {
   }
 
   if (!(breakPlanner.isPaused || breakPlanner.dndManager.isOnDnd ||
-      breakPlanner.appExclusionsManager.isSchedulerCleared || breakPlanner.scheduleManager.isOutsideSchedule)) {
+      breakPlanner.appExclusionsManager.isSchedulerCleared || breakPlanner.scheduleManager.isSchedulePaused)) {
     let submenu = []
     if (settings.get('miniBreak')) {
       submenu = submenu.concat([{
@@ -1665,7 +1665,7 @@ function getTrayMenuTemplate () {
         updateTray()
       }
     })
-  } else if (breakPlanner.scheduleManager.isOutsideSchedule) {
+  } else if (breakPlanner.scheduleManager.isSchedulePaused) {
     trayMenu.push({
       label: i18next.t('main.tempEnableSchedule'),
       click: function () {
@@ -1845,7 +1845,7 @@ ipcMain.on('save-setting', function (event, key, value) {
 
   settings.set(key, value)
 
-  if (key.startsWith('schedule')) {
+  if (key.startsWith('disabledSchedule') || key.startsWith('disabledSlot')) {
     breakPlanner.reinitializeSchedule()
   }
 
@@ -1985,8 +1985,8 @@ ipcMain.handle('get-schedule-status', () => {
     }).trayMessage
     : ''
   return {
-    scheduleEnabled: Boolean(settings?.get('scheduleEnabled')),
-    isOutsideSchedule: Boolean(sm?.isOutsideSchedule),
+    scheduleEnabled: Boolean(settings?.get('disabledScheduleEnabled')),
+    isSchedulePaused: Boolean(sm?.isSchedulePaused),
     tempOverride: Boolean(sm?.tempOverride),
     statusText
   }

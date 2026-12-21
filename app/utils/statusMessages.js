@@ -5,8 +5,8 @@ class StatusMessages {
     this.reference = breakPlanner.scheduler ? breakPlanner.scheduler.reference : null
     this.doNotDisturb = breakPlanner.dndManager.isOnDnd
     this.appExclusionPause = breakPlanner.appExclusionsManager.isSchedulerCleared
-    this.outsideSchedule = breakPlanner.scheduleManager ? breakPlanner.scheduleManager.isOutsideSchedule : false
-    this.nextActiveInfo = (this.outsideSchedule && breakPlanner.scheduleManager)
+    this.schedulePaused = breakPlanner.scheduleManager ? breakPlanner.scheduleManager.isSchedulePaused : false
+    this.nextActiveInfo = (this.schedulePaused && breakPlanner.scheduleManager)
       ? breakPlanner.scheduleManager.getNextActiveInfo()
       : null
     this.timeLeft = breakPlanner.scheduler ? breakPlanner.scheduler.timeLeft : null
@@ -37,7 +37,7 @@ class StatusMessages {
       }
     }
 
-    if (this.outsideSchedule) {
+    if (this.schedulePaused) {
       message += this.i18next.t('statusMessages.paused') + ' - ' + this.i18next.t('statusMessages.outsideSchedule')
       if (this.nextActiveInfo) {
         let nextLabel = ''

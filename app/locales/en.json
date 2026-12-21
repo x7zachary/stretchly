@@ -21,8 +21,8 @@
     "preferences": "Preferences",
     "advancedPreferences": "Advanced Preferences",
     "syncPreferences": "Sync Preferences",
-    "tempEnableSchedule": "Enable breaks temporarily (ignore inactive hours)",
-    "restoreScheduleSleep": "Return to scheduled sleep"
+    "tempEnableSchedule": "Enable breaks temporarily (ignore disabled hours)",
+    "restoreScheduleSleep": "Return to disabled hours sleep"
   },
   "break": {
     "postpone": "Postpone this break",
@@ -35,7 +35,7 @@
     "nav": {
       "settings": "Settings",
       "schedule": "Schedule",
-      "activeHours": "Hours",
+      "activeHours": "Quiet",
       "quotes": "Quotes",
       "theme": "Theme",
       "about": "About",
@@ -101,11 +101,12 @@
       "version": "Version ",
       "latestVersion": "Latest version ",
       "checkNewVersion": "Automatically check for app updates",
-      "learnMore": "To learn more about Stretchly features, view a tutorial, download the latest version or contact us for support, ",
-      "ourWebsite": "visit our website",
+      "learnMore": "This custom build is based on the open-source Stretchly project. View the original repository at ",
+      "ourWebsite": "hovancik/stretchly",
       "dot": ".",
-      "developedBy": "Developed by",
-      "janH": "Jan Hovancik",
+      "developedBy": "Developed by ",
+      "developerName": "Zachary",
+      "acknowledgement": "Acknowledgements: based on ",
       "designedBy": "Icon and UI design by Colin Shanley"
     },
     "heart": {
@@ -115,12 +116,12 @@
       "supportStretchly": "Support Stretchly"
     },
     "activeHours": {
-      "enable": "Only enable breaks during scheduled active hours",
-      "statusActive": "Current status: Active (breaks enabled as scheduled)",
-      "statusInactive": "Current status: Outside active hours (silently paused)",
-      "statusOverride": "Current status: Temporarily enabled outside active hours",
-      "statusDisabled": "Current status: Active hours restriction disabled (all-day active)",
-      "daysLabel": "Active days:",
+      "enable": "Enable disabled hours (silently pause breaks during these time slots)",
+      "statusActive": "Current status: Normal working hours (breaks active as scheduled)",
+      "statusInactive": "Current status: Currently in disabled hours (silently paused)",
+      "statusOverride": "Current status: Temporarily enabled during disabled hours",
+      "statusDisabled": "Current status: Disabled hours turned off (all-day active)",
+      "daysLabel": "Disabled days:",
       "day1": "Mon",
       "day2": "Tue",
       "day3": "Wed",
@@ -128,11 +129,11 @@
       "day5": "Fri",
       "day6": "Sat",
       "day7": "Sun",
-      "slotsLabel": "Daily active time slots (enable 1 or 2 slots):",
-      "slot1": "Slot 1",
-      "slot2": "Slot 2",
+      "slotsLabel": "Daily disabled time slots (enable 1 or 2 slots; overnight like 22:00 to 08:00 supported):",
+      "slot1": "Disabled 1",
+      "slot2": "Disabled 2",
       "to": "to",
-      "hint": "Tip: Turn off Slot 2 when you only need a single daily time window. Entering an active window starts a fresh break interval; use the tray menu for one-off temporary overrides."
+      "hint": "Tip: Breaks run normally outside disabled slots. Turn off Disabled 2 if you only need one slot. Leaving a disabled slot starts a fresh break interval; use the tray menu for temporary overrides."
     },
     "quotes": {
       "enable": "Show a random classical quote at the top of break windows",
@@ -245,10 +246,10 @@
     "afterMiniBreak_one": "after {{count}} Mini break",
     "afterMiniBreak_other": "after {{count}} Mini breaks",
     "resuming": "Resuming",
-    "outsideSchedule": "Outside active hours",
-    "nextActiveToday": "next active {{time}}",
-    "nextActiveTomorrow": "next active tomorrow {{time}}",
-    "nextActiveWeekday": "next active {{day}} {{time}}",
+    "outsideSchedule": "In disabled hours",
+    "nextActiveToday": "resumes at {{time}}",
+    "nextActiveTomorrow": "resumes tomorrow at {{time}}",
+    "nextActiveWeekday": "resumes {{day}} at {{time}}",
     "weekday1": "Mon",
     "weekday2": "Tue",
     "weekday3": "Wed",

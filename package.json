@@ -30,7 +30,7 @@
     "time",
     "reminder"
   ],
-  "author": "Jan Hovancik <jan@hovancik.net>",
+  "author": "Zachary",
   "license": "BSD-2-Clause",
   "bugs": {
     "url": "https://github.com/hovancik/stretchly/issues"
@@ -40,6 +40,7 @@
     "allowMissingDependencies": false,
     "appId": "net.hovancik.stretchly",
     "productName": "Stretchly",
+    "copyright": "Copyright © 2026 Zachary (Based on Stretchly by Jan Hovancik, BSD-2-Clause)",
     "dmg": {
       "icon": "build/icon.icns",
       "iconSize": 128,

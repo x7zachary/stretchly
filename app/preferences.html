@@ -402,7 +402,7 @@
       <img src="images/preferences/home.svg" data-has-dark-version alt="Home">
       <div>
         <span data-i18next="preferences.about.learnMore"></span>
-        <a data-i18next="preferences.about.ourWebsite" href="https://hovancik.net/stretchly/"></a>
+        <a data-i18next="preferences.about.ourWebsite" href="https://github.com/hovancik/stretchly"></a>
         <span data-i18next="preferences.about.dot"></span>
       </div>
     </div>
@@ -438,9 +438,13 @@
     </div>
     <div>
       <span data-i18next="preferences.about.developedBy"></span>
-      <a data-i18next="preferences.about.janH" href="https://hovancik.net/"></a>
+      <span data-i18next="preferences.about.developerName"></span>
     </div>
     <div>
+      <span data-i18next="preferences.about.acknowledgement"></span>
+      <a href="https://github.com/hovancik/stretchly">hovancik/stretchly</a>
+      <span> (Jan Hovancik, BSD-2-Clause)</span>
+      <br />
       <span data-i18next="preferences.about.designedBy"></span>
       (<a href="http://www.colinshanley.com/">www.colinshanley.com</a>)
     </div>
@@ -465,8 +469,8 @@
   </div>
   <div class="active-hours hidden">
     <div>
-      <input type="checkbox" value="scheduleEnabled" id="scheduleEnabled">
-      <label data-i18next="preferences.activeHours.enable" for="scheduleEnabled"></label>
+      <input type="checkbox" value="disabledScheduleEnabled" id="disabledScheduleEnabled">
+      <label data-i18next="preferences.activeHours.enable" for="disabledScheduleEnabled"></label>
     </div>
     <div class="schedule-status-banner" id="scheduleStatusBanner"></div>
     <div>
@@ -511,18 +515,18 @@
     <div>
       <div class="section-subtitle" data-i18next="preferences.activeHours.slotsLabel"></div>
       <div class="time-slot-row">
-        <input type="checkbox" value="scheduleSlot1Enabled" id="scheduleSlot1Enabled">
-        <label data-i18next="preferences.activeHours.slot1" for="scheduleSlot1Enabled"></label>
-        <input type="time" id="scheduleSlot1Start" class="time-input">
+        <input type="checkbox" value="disabledSlot1Enabled" id="disabledSlot1Enabled">
+        <label data-i18next="preferences.activeHours.slot1" for="disabledSlot1Enabled"></label>
+        <input type="time" id="disabledSlot1Start" class="time-input">
         <span data-i18next="preferences.activeHours.to"></span>
-        <input type="time" id="scheduleSlot1End" class="time-input">
+        <input type="time" id="disabledSlot1End" class="time-input">
       </div>
       <div class="time-slot-row">
-        <input type="checkbox" value="scheduleSlot2Enabled" id="scheduleSlot2Enabled">
-        <label data-i18next="preferences.activeHours.slot2" for="scheduleSlot2Enabled"></label>
-        <input type="time" id="scheduleSlot2Start" class="time-input">
+        <input type="checkbox" value="disabledSlot2Enabled" id="disabledSlot2Enabled">
+        <label data-i18next="preferences.activeHours.slot2" for="disabledSlot2Enabled"></label>
+        <input type="time" id="disabledSlot2Start" class="time-input">
         <span data-i18next="preferences.activeHours.to"></span>
-        <input type="time" id="scheduleSlot2End" class="time-input">
+        <input type="time" id="disabledSlot2End" class="time-input">
       </div>
     </div>
     <div>

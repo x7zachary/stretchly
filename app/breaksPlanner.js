@@ -40,7 +40,7 @@ class BreaksPlanner extends EventEmitter {
     })
 
     this.naturalBreaksManager.on('naturalBreakFinished', () => {
-      if (!this.isPaused && this.scheduler.reference !== 'finishMiniBreak' && this.scheduler.reference !== 'finishLongBreak' && !this.dndManager.isOnDnd && !this.scheduleManager.isOutsideSchedule) {
+      if (!this.isPaused && this.scheduler.reference !== 'finishMiniBreak' && this.scheduler.reference !== 'finishLongBreak' && !this.dndManager.isOnDnd && !this.scheduleManager.isSchedulePaused) {
         this.reset()
         log.info('Stretchly: resuming breaks after idle time')
         this.emit('updateToolTip')
@@ -58,7 +58,7 @@ class BreaksPlanner extends EventEmitter {
     })
 
     this.dndManager.on('dndFinished', () => {
-      if (!this.isPaused && !this.scheduleManager.isOutsideSchedule && this.scheduler.reference !== 'finishMiniBreak' && this.scheduler.reference !== 'finishLongBreak') {
+      if (!this.isPaused && !this.scheduleManager.isSchedulePaused && this.scheduler.reference !== 'finishMiniBreak' && this.scheduler.reference !== 'finishLongBreak') {
         this.reset()
         log.info('Stretchly: resuming breaks for Do Not Distrub')
         this.emit('updateToolTip')
@@ -85,7 +85,7 @@ class BreaksPlanner extends EventEmitter {
           this.appExclusionsManager.isOnAppExclusion = false
         }
       } else if (rule === 'resume') {
-        if (!this.isPaused && !this.scheduleManager.isOutsideSchedule && this.scheduler.reference !== 'finishMiniBreak' && this.scheduler.reference !== 'finishLongBreak') {
+        if (!this.isPaused && !this.scheduleManager.isSchedulePaused && this.scheduler.reference !== 'finishMiniBreak' && this.scheduler.reference !== 'finishLongBreak') {
           this.reset()
           log.info(`Stretchly: resuming breaks as 'resume' exclusion found running: '${exclusion}'`)
           this.emit('updateToolTip')
@@ -95,7 +95,7 @@ class BreaksPlanner extends EventEmitter {
 
     this.appExclusionsManager.on('appExclusionFinished', (rule) => {
       if (rule === 'pause') {
-        if (!this.isPaused && !this.scheduleManager.isOutsideSchedule && this.scheduler.reference !== 'finishMiniBreak' && this.scheduler.reference !== 'finishLongBreak') {
+        if (!this.isPaused && !this.scheduleManager.isSchedulePaused && this.scheduler.reference !== 'finishMiniBreak' && this.scheduler.reference !== 'finishLongBreak') {
           this.reset()
           log.info("Stretchly: resuming breaks as no 'pause' exclusion found running")
           this.emit('updateToolTip')
@@ -114,9 +114,9 @@ class BreaksPlanner extends EventEmitter {
     this.scheduleManager.on('scheduleInactiveStarted', () => {
       if (!this.isPaused && this.scheduler && this.scheduler.reference !== 'finishMiniBreak' && this.scheduler.reference !== 'finishLongBreak' && this.scheduler.reference !== null) {
         this.clear()
-        log.info('Stretchly: pausing breaks outside active schedule')
+        log.info('Stretchly: pausing breaks during disabled schedule')
       } else {
-        log.info('Stretchly: entered inactive schedule (active break allowed to finish naturally)')
+        log.info('Stretchly: entered disabled schedule (active break allowed to finish naturally)')
       }
       this.emit('updateToolTip')
     })
@@ -126,7 +126,7 @@ class BreaksPlanner extends EventEmitter {
           !this.naturalBreaksManager.isSchedulerCleared && !this.appExclusionsManager.isSchedulerCleared &&
           (!this.scheduler || (this.scheduler.reference !== 'finishMiniBreak' && this.scheduler.reference !== 'finishLongBreak'))) {
         this.reset()
-        log.info('Stretchly: entering active schedule, starting fresh break interval')
+        log.info('Stretchly: left disabled schedule, starting fresh break interval')
       }
       this.emit('updateToolTip')
     })
@@ -135,7 +135,7 @@ class BreaksPlanner extends EventEmitter {
   nextBreak () {
     this.postponesNumber = 0
     if (this.scheduler) this.scheduler.cancel()
-    if (this.scheduleManager && this.scheduleManager.isOutsideSchedule) {
+    if (this.scheduleManager && this.scheduleManager.isSchedulePaused) {
       if (!this.scheduler) {
         this.scheduler = new Scheduler(() => {}, 0, null)
       }
@@ -192,7 +192,7 @@ class BreaksPlanner extends EventEmitter {
 
   postponeCurrentBreak () {
     if (this.scheduler) this.scheduler.cancel()
-    if (this.scheduleManager && this.scheduleManager.isOutsideSchedule) {
+    if (this.scheduleManager && this.scheduleManager.isSchedulePaused) {
       this.clear()
       this.emit('updateToolTip')
       return
@@ -312,7 +312,7 @@ class BreaksPlanner extends EventEmitter {
       this.dndManager.start()
     } else {
       this.dndManager.stop()
-      if (!this.isPaused && !this.scheduleManager.isOutsideSchedule && this.scheduler.reference === null) {
+      if (!this.isPaused && !this.scheduleManager.isSchedulePaused && this.scheduler.reference === null) {
         this.reset()
       }
     }
