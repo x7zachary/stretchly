@@ -54,18 +54,18 @@ body.break-health-mode {
 }
 
 .breaks > :nth-child(1) > progress {
-  margin-top: 50px;
+  margin-top: clamp(24px, 4.5vh, 50px);
 }
 
 .breaks > :nth-child(1) > .break-quote {
   border-bottom: 1px solid rgba(255, 255, 255, 0.24);
   font-size: 22px;
   letter-spacing: 1.2px;
-  line-height: 36px;
-  margin: 0 auto 38px;
+  line-height: 34px;
+  margin: 0 auto clamp(18px, 3.5vh, 36px);
   max-width: min(780px, 82vw);
   opacity: 0.92;
-  padding-bottom: 16px;
+  padding-bottom: clamp(10px, 1.8vh, 16px);
   text-align: center;
 }
 
@@ -85,7 +85,7 @@ body.break-health-mode {
   font-size: 24px;
   letter-spacing: 0.35px;
   line-height: 33px;
-  margin-top: 60px;
+  margin-top: clamp(24px, 5vh, 56px);
 }
 
 .breaks > :nth-child(2) {

@@ -183,4 +183,46 @@ describe('scheduleManager', function () {
     expect(planner.scheduler.reference).toBe('startMiniBreakNotification')
     expect(planner.timeToNextBreak).toBeGreaterThan(settings.get('miniBreakInterval') - 5000)
   })
+
+  it('clears scheduler instead of scheduling postponed break when postponing after crossing into inactive hours', () => {
+    let nowDt = DateTime.local(2026, 12, 21, 11, 59, 0)
+    planner = new BreaksPlanner(settings, () => nowDt)
+    planner.nextBreak()
+    planner.emit('miniBreakStarted', false)
+
+    // Cross into 12:00 inactive hours while break is open, then user clicks Postpone
+    nowDt = DateTime.local(2026, 12, 21, 12, 0, 30)
+    planner.scheduleManager.checkNow()
+    planner.postponeCurrentBreak()
+
+    expect(planner.scheduler.reference).toBeNull()
+  })
+
+  it('calls nextBreak only once when resuming during active hours after being paused in inactive hours', () => {
+    let nowDt = DateTime.local(2026, 12, 21, 13, 0, 0) // inactive
+    planner = new BreaksPlanner(settings, () => nowDt)
+    planner.nextBreak()
+    planner.pause(1)
+    expect(planner.breakNumber).toBe(0)
+
+    // Resume at 14:05 (active) -> breakNumber should increment by 1, NOT 2
+    nowDt = DateTime.local(2026, 12, 21, 14, 5, 0)
+    planner.resume()
+    expect(planner.breakNumber).toBe(1)
+  })
+
+  it('does not reset scheduler on scheduleActiveStarted when user is currently idle (naturalBreaks cleared)', () => {
+    let nowDt = DateTime.local(2026, 12, 21, 13, 55, 0) // inactive
+    planner = new BreaksPlanner(settings, () => nowDt)
+    planner.nextBreak()
+    expect(planner.scheduler.reference).toBeNull()
+
+    // Simulate user idle according to naturalBreaksManager
+    planner.naturalBreaksManager.isSchedulerCleared = true
+    nowDt = DateTime.local(2026, 12, 21, 14, 0, 0) // active
+    planner.scheduleManager.checkNow()
+
+    expect(planner.scheduleManager.isOutsideSchedule).toBe(false)
+    expect(planner.scheduler.reference).toBeNull()
+  })
 })

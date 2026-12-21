@@ -434,6 +434,10 @@ body[dir=rtl] .about > :nth-child(4) > div {
   min-width: 68px;
 }
 
+.time-input {
+  color-scheme: light dark;
+}
+
 .time-input,
 .quote-text-input,
 .quotes-textarea {
@@ -473,12 +477,15 @@ body[dir=rtl] .about > :nth-child(4) > div {
 }
 
 .quotes-add-row {
+  align-items: center;
   display: flex;
   gap: 8px;
 }
 
 .quote-text-input {
   flex: 1;
+  line-height: 1.4;
+  resize: vertical;
 }
 
 .quotes-textarea {

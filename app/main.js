@@ -505,7 +505,7 @@ async function initialize (isAppStart = true) {
     breakPlanner.appExclusionsManager.reinitialize(settings)
     breakPlanner.doNotDisturb(settings.get('monitorDnd'))
     breakPlanner.naturalBreaks(settings.get('naturalBreaks'))
-    breakPlanner.reinitializeSchedule()
+    breakPlanner.reinitializeSchedule({ emitEvents: false })
     breakPlanner.nextBreak()
   }
 
@@ -1450,19 +1450,23 @@ function loadIdeas () {
     const activeLang = settings.get('language')
     const langBundle = i18next.getResourceBundle(activeLang, 'translation')
     const enT = i18next.getFixedT('en')
-    const miniSource = (langBundle && langBundle.miniBreakIdeas)
-      ? langBundle.miniBreakIdeas
-      : enT('miniBreakIdeas', { returnObjects: true })
-    const longSource = (langBundle && langBundle.longBreakIdeas)
-      ? langBundle.longBreakIdeas
-      : enT('longBreakIdeas', { returnObjects: true })
+    const enMiniSource = enT('miniBreakIdeas', { returnObjects: true }) || {}
+    const enLongSource = enT('longBreakIdeas', { returnObjects: true }) || {}
+    const miniKeys = [...new Set([
+      ...Object.keys(enMiniSource),
+      ...Object.keys((langBundle && langBundle.miniBreakIdeas) || {})
+    ])]
+    const longKeys = [...new Set([
+      ...Object.keys(enLongSource),
+      ...Object.keys((langBundle && langBundle.longBreakIdeas) || {})
+    ])]
 
-    miniBreakIdeasData = Object.keys(miniSource)
+    miniBreakIdeasData = miniKeys
       .map((item) => {
         return { data: i18next.t(`miniBreakIdeas.${item}.text`), enabled: true }
       })
 
-    longBreakIdeasData = Object.keys(longSource)
+    longBreakIdeasData = longKeys
       .map((item) => {
         return { data: [i18next.t(`longBreakIdeas.${item}.title`), i18next.t(`longBreakIdeas.${item}.text`)], enabled: true }
       })
@@ -1845,7 +1849,7 @@ ipcMain.on('save-setting', function (event, key, value) {
     breakPlanner.reinitializeSchedule()
   }
 
-  if (key === 'quotes' || key === 'showQuotes') {
+  if (key === 'quotes') {
     loadQuotes()
   }
 

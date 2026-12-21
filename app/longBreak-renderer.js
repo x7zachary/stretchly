@@ -2,6 +2,7 @@ import HtmlTranslate from './utils/htmlTranslate.js'
 import applyBreakHealthEffect from './utils/breakHealthEffect.js'
 import applyBreakBackground from './utils/breakBackground.js'
 import createRunOnce from './utils/runOnce.js'
+import { stripWrappingQuotes } from './utils/quotesLoader.js'
 import './platform.js'
 
 window.onload = async (event) => {
@@ -38,9 +39,7 @@ window.onload = async (event) => {
   document.querySelector('#postpone').onclick = runOnce(() => window.breaks.postponeBreak())
 
   const quoteElement = document.querySelector('.break-quote')
-  const cleanQuote = typeof quote === 'string'
-    ? quote.trim().replace(/^[“”"'「」『』]+|[“”"'「」『』]+$/g, '').trim()
-    : ''
+  const cleanQuote = stripWrappingQuotes(quote)
   if (cleanQuote) {
     quoteElement.textContent = cleanQuote
     quoteElement.classList.remove('hidden')

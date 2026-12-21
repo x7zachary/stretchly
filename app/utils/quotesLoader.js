@@ -1,6 +1,30 @@
 import Shuffled from './shuffled.js'
 
-const OUTER_QUOTES_REGEX = /^[“”"'「」『』]+|[“”"'「」『』]+$/g
+const QUOTE_PAIRS = [
+  ['"', '"'],
+  ["'", "'"],
+  ['“', '”'],
+  ['‘', '’'],
+  ['「', '」'],
+  ['『', '』']
+]
+
+function stripWrappingQuotes (value) {
+  if (typeof value !== 'string') return ''
+  let current = value.trim()
+  let stripped = true
+  while (stripped && current.length >= 2) {
+    stripped = false
+    for (const [open, close] of QUOTE_PAIRS) {
+      if (current.startsWith(open) && current.endsWith(close)) {
+        current = current.slice(open.length, current.length - close.length).trim()
+        stripped = true
+        break
+      }
+    }
+  }
+  return current
+}
 
 function normalizeQuotes (input) {
   let rawItems = []
@@ -14,7 +38,7 @@ function normalizeQuotes (input) {
   const result = []
   for (const item of rawItems) {
     if (typeof item !== 'string') continue
-    const cleaned = item.trim().replace(OUTER_QUOTES_REGEX, '').trim()
+    const cleaned = stripWrappingQuotes(item)
     if (!cleaned || seen.has(cleaned)) continue
     seen.add(cleaned)
     result.push(cleaned)
@@ -39,5 +63,5 @@ class QuotesLoader {
   }
 }
 
-export { normalizeQuotes }
+export { normalizeQuotes, stripWrappingQuotes }
 export default QuotesLoader

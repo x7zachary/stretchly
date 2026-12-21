@@ -338,7 +338,7 @@ window.onload = async (e) => {
 
   document.querySelector('#addQuoteBtn').onclick = handleAddNewQuote
   document.querySelector('#newQuoteInput').addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') {
+    if (event.key === 'Enter' && !event.isComposing && !event.shiftKey) {
       event.preventDefault()
       handleAddNewQuote()
     }

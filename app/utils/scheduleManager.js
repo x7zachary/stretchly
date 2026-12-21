@@ -60,7 +60,7 @@ class ScheduleManager extends EventEmitter {
     }
   }
 
-  reinitialize (settings) {
+  reinitialize (settings, { emitEvents = true, startTimer = true } = {}) {
     const wasOutside = this.isOutsideSchedule
     this.stop()
     this._loadConfig(settings)
@@ -73,13 +73,17 @@ class ScheduleManager extends EventEmitter {
         this.tempOverride = false
       }
       this.isOutsideSchedule = !(inRealWindow || this.tempOverride)
-      this.start()
+      if (startTimer) {
+        this.start()
+      }
     }
 
-    if (!wasOutside && this.isOutsideSchedule) {
-      this.emit('scheduleInactiveStarted')
-    } else if (wasOutside && !this.isOutsideSchedule) {
-      this.emit('scheduleActiveStarted')
+    if (emitEvents) {
+      if (!wasOutside && this.isOutsideSchedule) {
+        this.emit('scheduleInactiveStarted')
+      } else if (wasOutside && !this.isOutsideSchedule) {
+        this.emit('scheduleActiveStarted')
+      }
     }
   }
 

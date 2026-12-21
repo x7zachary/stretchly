@@ -39,4 +39,16 @@ describe('quotesLoader', function () {
     const shuffled = loader.quotes()
     shuffled.randomElement.should.equal('')
   })
+
+  it('preserves trailing inner quotes when only part of the line is quoted', () => {
+    const raw = [
+      '子曰：“知者不惑，仁者不忧”',
+      '“知止而后有定”'
+    ]
+    const normalized = normalizeQuotes(raw)
+    expect(normalized).toEqual([
+      '子曰：“知者不惑，仁者不忧”',
+      '知止而后有定'
+    ])
+  })
 })
